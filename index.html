@@ -523,6 +523,16 @@ body {
   .code-block pre { font-size: 12px; }
   .credits { padding: 52px 0 60px; }
 }
+
+.diagram-img-wrap { margin: 48px auto; }
+.diagram-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+}
 </style>
 </head>
 <body>
@@ -556,22 +566,11 @@ body {
     <p class="kicker">Three frontier labs, inside roughly the same twelve month window, shipped what is functionally the same product. It is not a coincidence and it is not a feature. It is the moment model labs stopped being model labs.</p>
     <p>If you build agents in production, this collapses at least three vendor categories you were evaluating. If you draft platform architecture, your section on durable execution just got shorter. If you allocate capital, the orchestration layer just acquired three new incumbents who already own the model layer.</p>
   </div>
-
   <!-- DIAGRAM 01 -->
-  <div class="col-wide diagram-container">
-    <div class="card">
-      <div class="card-number">01 / 15</div>
-      <div class="card-title">The production wall</div>
-      <div class="card-sub">The wall is not your code. The wall is everything you did not build yet.</div>
-      <div class="card-body">
-        <div class="wall">
-          <div class="wall-col framework">
-            <h4>What frameworks ship</h4>
-            <div class="wall-item">State graph</div>
-            <div class="wall-item">Agent loop</div>
-            <div class="wall-item">Prompt templates</div>
-            <div class="wall-item">Tool definitions</div>
-          </div>
+  <div class="col-wide diagram-img-wrap">
+    <img src="https://raw.githubusercontent.com/Cozypet/mistral-workflows-runtime-pivot/main/images/diagram-01.png" alt="The production wall: what frameworks ship vs what production needs." class="diagram-img">
+  </div>
+
           <div class="wall-gap">
             <div class="wall-gap-line"></div>
             <div class="wall-gap-label">Your<br>platform team<br>builds this</div>
@@ -609,21 +608,11 @@ body {
     <p>Most coverage of the April 28 launch missed this. Workflows shipped alongside four other Studio primitives: Agents, Connectors, Datasets, and Judges. The other four are what you see. Workflows is what holds them together when something goes wrong at scale.</p>
     <p>Specifically, Workflows is durable orchestration as a managed product. You define a workflow declaratively, the platform handles state, retries, replay, observability, human approval, and exactly once semantics. Mistral exposes it through the Studio API and the Vibe CLI. Underneath, it runs on Temporal. We will get to why in the next section.</p>
   </div>
-
   <!-- DIAGRAM 02 -->
-  <div class="col-wide diagram-container">
-    <div class="card">
-      <div class="card-number">02 / 15</div>
-      <div class="card-title">The five Studio primitives</div>
-      <div class="card-sub">Agents, Connectors, Datasets, and Judges are what you see. Workflows is the substrate they run on.</div>
-      <div class="card-body">
-        <div class="studio-stack">
-          <div class="studio-row">
-            <div class="studio-piece"><div class="studio-piece-icon blue"></div><div class="studio-piece-name">Agents</div><div class="studio-piece-sub">model + tools</div></div>
-            <div class="studio-piece"><div class="studio-piece-icon green"></div><div class="studio-piece-name">Connectors</div><div class="studio-piece-sub">external tools</div></div>
-            <div class="studio-piece"><div class="studio-piece-icon amber"></div><div class="studio-piece-name">Datasets</div><div class="studio-piece-sub">eval data</div></div>
-            <div class="studio-piece"><div class="studio-piece-icon neutral"></div><div class="studio-piece-name">Judges</div><div class="studio-piece-sub">eval graders</div></div>
-          </div>
+  <div class="col-wide diagram-img-wrap">
+    <img src="https://raw.githubusercontent.com/Cozypet/mistral-workflows-runtime-pivot/main/images/diagram-02.png" alt="The five Studio primitives: Workflows as the substrate for Agents, Connectors, Datasets, Judges." class="diagram-img">
+  </div>
+
           <div class="studio-connectors">
             <div class="studio-connector-vert"></div>
             <div class="studio-connector-vert"></div>
@@ -647,22 +636,11 @@ body {
     <p>The architecture matters. Workflows runs on a hybrid model: the control plane sits in Mistral's cloud, the data plane runs inside the customer's VPC. Your prompts, tool calls, and intermediate state never leave your environment. The orchestrator coordinates, but it does not see the payloads.</p>
     <p>This is the only architecture that works under GDPR, the EU AI Act, and the sovereignty requirements regulated European enterprises are now writing into their AI procurement. No US frontier lab ships this today. That is the wedge Mistral is using to enter accounts that would otherwise default to OpenAI or Anthropic.</p>
   </div>
-
   <!-- DIAGRAM 03 -->
-  <div class="col-wide diagram-container">
-    <div class="card">
-      <div class="card-number">03 / 15</div>
-      <div class="card-title">Who is actually buying</div>
-      <div class="card-sub">Six named preview customers. None of them are token consumers. All of them are platform buyers.</div>
-      <div class="card-body">
-        <div class="cust-grid">
-          <div class="cust-card"><div class="cust-name">ASML</div><div class="cust-meta"><div class="cust-meta-row"><span>Sector</span><span>Semiconductor</span></div><div class="cust-meta-row"><span>HQ</span><span>Netherlands</span></div><div class="cust-meta-row"><span>Revenue</span><span>€27B</span></div></div></div>
-          <div class="cust-card"><div class="cust-name">ABANCA</div><div class="cust-meta"><div class="cust-meta-row"><span>Sector</span><span>Banking</span></div><div class="cust-meta-row"><span>HQ</span><span>Spain</span></div><div class="cust-meta-row"><span>Type</span><span>Regulated</span></div></div></div>
-          <div class="cust-card"><div class="cust-name">CMA CGM</div><div class="cust-meta"><div class="cust-meta-row"><span>Sector</span><span>Shipping</span></div><div class="cust-meta-row"><span>HQ</span><span>France</span></div><div class="cust-meta-row"><span>Revenue</span><span>€56B</span></div></div></div>
-          <div class="cust-card"><div class="cust-name">France Travail</div><div class="cust-meta"><div class="cust-meta-row"><span>Sector</span><span>Public sector</span></div><div class="cust-meta-row"><span>HQ</span><span>France</span></div><div class="cust-meta-row"><span>Type</span><span>Employment svc</span></div></div></div>
-          <div class="cust-card"><div class="cust-name">La Banque Postale</div><div class="cust-meta"><div class="cust-meta-row"><span>Sector</span><span>Banking</span></div><div class="cust-meta-row"><span>HQ</span><span>France</span></div><div class="cust-meta-row"><span>Type</span><span>Regulated</span></div></div></div>
-          <div class="cust-card"><div class="cust-name">Moeve</div><div class="cust-meta"><div class="cust-meta-row"><span>Sector</span><span>Energy</span></div><div class="cust-meta-row"><span>HQ</span><span>Spain</span></div><div class="cust-meta-row"><span>Type</span><span>Regulated</span></div></div></div>
-        </div>
+  <div class="col-wide diagram-img-wrap">
+    <img src="https://raw.githubusercontent.com/Cozypet/mistral-workflows-runtime-pivot/main/images/diagram-03.png" alt="Who is actually buying Workflows: six named preview customers, all billion euro European enterprises." class="diagram-img">
+  </div>
+
         <div class="cust-summary">
           <div class="cust-summary-row"><strong>Regulated:</strong> 5 of 6 sit under sector specific compliance (banking, public, energy, semiconductor export).</div>
           <div class="cust-summary-row"><strong>European:</strong> 6 of 6 are EU based. GDPR plus AI Act exposure.</div>
@@ -680,22 +658,11 @@ body {
     <p>Mistral did not build Workflows. Mistral built an LLM specific layer on top of Temporal, the durable execution engine that runs Netflix, Stripe, Salesforce, and roughly half the financial system's back office. The choice is not lazy. It is the most opinionated bet of the three labs.</p>
     <p>Temporal's core primitive is the workflow as code. You write what looks like ordinary Python or Go, the engine guarantees that every step either completes, retries, or replays from the last known good state. Crash the worker mid execution, the workflow continues from where it left off when a new worker comes online. This is durable execution, and it is the property every regulated enterprise needs and almost no LangGraph deployment has.</p>
   </div>
-
   <!-- DIAGRAM 04 -->
-  <div class="col-wide diagram-container">
-    <div class="card">
-      <div class="card-number">04 / 15</div>
-      <div class="card-title">Temporal in one frame</div>
-      <div class="card-sub">Five primitives. The workflow is deterministic. Activities are where side effects live. Event history is what makes the system resumable.</div>
-      <div class="card-body">
-        <div class="temp-flow">
-          <div class="temp-row">
-            <div class="temp-node blue"><div class="temp-node-name">Workflow Definition</div><div class="temp-node-tag">deterministic code</div></div>
-            <span class="temp-arrow">→</span>
-            <div class="temp-node gray"><div class="temp-node-name">Task Queue</div><div class="temp-node-tag">pending steps</div></div>
-            <span class="temp-arrow">→</span>
-            <div class="temp-node gray"><div class="temp-node-name">Worker</div><div class="temp-node-tag">runs steps</div></div>
-          </div>
+  <div class="col-wide diagram-img-wrap">
+    <img src="https://raw.githubusercontent.com/Cozypet/mistral-workflows-runtime-pivot/main/images/diagram-04.png" alt="Temporal in one frame: workflow, task queue, worker, activities, event history." class="diagram-img">
+  </div>
+
           <div class="temp-row">
             <div class="temp-node orange"><div class="temp-node-name">Activities</div><div class="temp-node-tag">LLM, DB, HTTP, IO</div></div>
           </div>
@@ -714,22 +681,11 @@ body {
     <p>The trade is real. Temporal enforces determinism inside workflow definitions. Side effects (network calls, LLM calls, anything non deterministic) must be wrapped in activities that the engine logs to event history. You cannot just call an LLM inside a workflow. You define the call as an activity, the activity logs its result, and on replay the workflow reads the logged result instead of calling the LLM again. This means your code looks slightly weirder than it would in LangGraph. It also means your agent does not double charge you when a worker dies mid run.</p>
     <p>What Mistral added on top is where the work is. Temporal does not natively handle streaming LLM payloads (token by token responses). It does not handle large payload sizes well (hundred kilobyte tool outputs). It does not have multi tenant isolation by default, and its observability is workflow centric, not LLM centric. Mistral built each of these as Workflows specific extensions, kept the Temporal API surface for engineers who already know it, and shipped the result as a managed service.</p>
   </div>
-
   <!-- DIAGRAM 05 -->
-  <div class="col-wide diagram-container">
-    <div class="card">
-      <div class="card-number">05 / 15</div>
-      <div class="card-title">What Mistral built on top of Temporal</div>
-      <div class="card-sub">Temporal is workflow centric. Mistral made it LLM centric. Five additions.</div>
-      <div class="card-body">
-        <div class="added-grid">
-          <div class="added-piece"><div class="added-piece-name">Streaming payloads</div><div class="added-piece-desc">Token by token LLM responses delivered through activities without breaking determinism.</div></div>
-          <div class="added-core"><div class="added-core-tag">Engine</div><div class="added-core-name">Temporal Core</div></div>
-          <div class="added-piece"><div class="added-piece-name">Large payloads</div><div class="added-piece-desc">Hundred kilobyte tool outputs handled without bloating event history.</div></div>
-          <div class="added-piece"><div class="added-piece-name">Multi tenant isolation</div><div class="added-piece-desc">SaaS deployments with per customer namespaces and quotas.</div></div>
-          <div class="added-piece"><div class="added-piece-name">OpenTelemetry</div><div class="added-piece-desc">Traces shaped around LLM calls, not just workflow spans.</div></div>
-          <div class="added-piece"><div class="added-piece-name">LLM retry policies</div><div class="added-piece-desc">Backoff tuned for rate limits, timeouts, and partial completions.</div></div>
-        </div>
+  <div class="col-wide diagram-img-wrap">
+    <img src="https://raw.githubusercontent.com/Cozypet/mistral-workflows-runtime-pivot/main/images/diagram-05.png" alt="What Mistral built on top of Temporal: five LLM specific extensions." class="diagram-img">
+  </div>
+
       </div>
       <div class="callout callout-orange">Same Temporal API surface. New LLM specific behaviors underneath.</div>
       <div class="attribution">Created by Han HELOIR YAN</div>
@@ -810,24 +766,11 @@ body {
   <div class="col-text">
     <p>Walk what is happening underneath each line.</p>
   </div>
-
   <!-- DIAGRAM 06 -->
-  <div class="col-wide diagram-container">
-    <div class="card">
-      <div class="card-number">06 / 15</div>
-      <div class="card-title">The KYC workflow, with and without a crash</div>
-      <div class="card-sub">Worker dies between sanctions and risk score. New worker reads history, skips completed steps, resumes at the next pending one. The recovery is automatic.</div>
-      <div class="card-body">
-        <div class="kyc-track">
-          <div class="kyc-track-label workflow">Workflow steps</div>
-          <div class="kyc-steps">
-            <div class="kyc-step">Extract<br>identity</div>
-            <div class="kyc-step">Check<br>sanctions</div>
-            <div class="kyc-step crash">Worker<br>crash</div>
-            <div class="kyc-step">Score<br>risk</div>
-            <div class="kyc-step">Wait for<br>signal</div>
-            <div class="kyc-step">Create<br>account</div>
-          </div>
+  <div class="col-wide diagram-img-wrap">
+    <img src="https://raw.githubusercontent.com/Cozypet/mistral-workflows-runtime-pivot/main/images/diagram-06.png" alt="The KYC workflow with a crash: worker dies, new worker reads event history and resumes." class="diagram-img">
+  </div>
+
         </div>
         <div class="kyc-track">
           <div class="kyc-track-label history">Event history (append only)</div>
@@ -863,22 +806,11 @@ body {
     <p>LangGraph, CrewAI, AutoGen, Pydantic AI, and the rest shipped the easy 20% of the agent runtime problem. Define a state graph. Define agent personas. Define handoffs. Define tool schemas. The developer experience is excellent, the time to first prototype is measured in hours, and the open source license is permissive.</p>
     <p>The hard 80% is everything that comes after the demo. Durable execution that survives worker crashes. Audit trails that satisfy a regulator. Human approval queues that block a workflow until someone clicks. Credential rotation that does not require redeploying the agent. Multi tenant isolation between customers in a SaaS deployment. Observability that lets you ask what did this agent do for user X last Tuesday. Frameworks do not ship any of this. They expect you to bolt it on.</p>
   </div>
-
   <!-- DIAGRAM 07 -->
-  <div class="col-wide diagram-container">
-    <div class="card">
-      <div class="card-number">07 / 15</div>
-      <div class="card-title">The pincer on agent frameworks</div>
-      <div class="card-sub">From above: managed runtimes. From below: customer durability demands. Frameworks lose the middle.</div>
-      <div class="card-body">
-        <div class="pincer-pressure">
-          <div class="pincer-pressure-label">Pressure from above</div>
-          <div class="pincer-pressure-items">
-            <span class="tag tag-orange">Mistral Workflows</span>
-            <span class="tag tag-orange">Anthropic Managed Agents</span>
-            <span class="tag tag-orange">OpenAI Agent Builder</span>
-          </div>
-        </div>
+  <div class="col-wide diagram-img-wrap">
+    <img src="https://raw.githubusercontent.com/Cozypet/mistral-workflows-runtime-pivot/main/images/diagram-07.png" alt="The pincer on agent frameworks: managed runtimes above, durability demands below." class="diagram-img">
+  </div>
+
         <div class="pincer-arrow">▼ ▼ ▼</div>
         <div class="pincer-frameworks">
           <div class="pincer-frameworks-label">Frameworks (the middle)</div>
@@ -910,24 +842,11 @@ body {
     <p>For two years, "bolt it on" was a viable answer because no one was selling the bolt on. Today, three frontier labs are. Workflows, Managed Agents, and Agent Builder ship the hard 80% as a managed service. Not as a feature. As the operational substrate. The frameworks now sit on top of the substrate, not next to it.</p>
     <p>The honest counter: frameworks still win three things. Multi LLM portability (Workflows does not run Claude, Managed Agents does not run Mistral). Self hosted deployments where regulation prevents managed services entirely. And prototyping speed for greenfield projects where you want to compare three architectures before committing to any vendor's runtime. None of these are small. They define a real long term niche for frameworks. They just are not the same niche frameworks were sold as.</p>
   </div>
-
   <!-- DIAGRAM 08 -->
-  <div class="col-wide diagram-container">
-    <div class="card">
-      <div class="card-number">08 / 15</div>
-      <div class="card-title">Who owns which layer now</div>
-      <div class="card-sub">Six layers used to belong to whoever was building the agent. Today the labs own them by default.</div>
-      <div class="card-body">
-        <div class="stack-layers">
-          <div class="stack-layer app"><div class="stack-layer-name">Application</div><div class="stack-layer-who"><span>Your code</span><span>customer</span></div></div>
-          <div class="stack-layer framework"><div class="stack-layer-name">Framework</div><div class="stack-layer-who"><span>LangGraph, CrewAI, AutoGen</span><span>wiring</span></div></div>
-          <div class="stack-layer lab"><div class="stack-layer-name">Identity</div><div class="stack-layer-who"><span>Credential vault, scoped permissions</span><span>lab owns</span></div></div>
-          <div class="stack-layer lab"><div class="stack-layer-name">Observability</div><div class="stack-layer-who"><span>Traces, judges, replays</span><span>lab owns</span></div></div>
-          <div class="stack-layer lab"><div class="stack-layer-name">State</div><div class="stack-layer-who"><span>Event history, memory stores</span><span>lab owns</span></div></div>
-          <div class="stack-layer lab"><div class="stack-layer-name">Durable execution</div><div class="stack-layer-who"><span>Retries, checkpointing, replay</span><span>lab owns</span></div></div>
-          <div class="stack-layer lab"><div class="stack-layer-name">Sandbox</div><div class="stack-layer-who"><span>Isolated tool and code execution</span><span>lab owns</span></div></div>
-          <div class="stack-layer lab"><div class="stack-layer-name">Model API</div><div class="stack-layer-who"><span>Inference</span><span>lab owns</span></div></div>
-        </div>
+  <div class="col-wide diagram-img-wrap">
+    <img src="https://raw.githubusercontent.com/Cozypet/mistral-workflows-runtime-pivot/main/images/diagram-08.png" alt="Who owns which layer now: eight stack layers, labs own six, framework is one." class="diagram-img">
+  </div>
+
       </div>
       <div class="callout callout-orange">Framework is now one layer in a stack the labs own. It used to be the stack.</div>
       <div class="attribution">Created by Han HELOIR YAN</div>
@@ -945,52 +864,11 @@ body {
     <p>April 9, 2026. Anthropic launches Managed Agents in public beta on the Claude Platform. The announcement copy explicitly calls it an agent harness tuned for performance with production infrastructure. Sandboxed code execution. Checkpointing. Credential vaults. Scoped permissions. End to end tracing. Memory stores. Session API. Same product as Workflows in everything except the specific durability backend.</p>
     <p>Throughout 2025, OpenAI rolled out the same stack in pieces. The Responses API replaced Chat Completions and Assistants. The Agents SDK shipped open source for managed orchestration with handoffs, guardrails, and tracing. Agent Builder shipped as a hosted visual editor. ChatKit shipped as the deployment surface. Sandbox Agents shipped as the isolated execution environment. By the time the SDK reached its first stable release, OpenAI was operating the same five primitive stack Mistral now ships in Studio: agent loop, durable execution, sandbox, observability, identity.</p>
   </div>
-
   <!-- DIAGRAM 09 -->
-  <div class="col-wide diagram-container">
-    <div class="card">
-      <div class="card-number">09 / 15</div>
-      <div class="card-title">Same stack, three brands, one absence</div>
-      <div class="card-sub">Five primitives. Three labs ship every row. Cohere ships the model and the deployment license, then stops.</div>
-      <div class="card-body">
-        <div class="vendor-scroll">
-          <div class="vendor-table">
-            <div class="vendor-cell vendor-header">Primitive</div>
-            <div class="vendor-cell vendor-header">Mistral</div>
-            <div class="vendor-cell vendor-header">Anthropic</div>
-            <div class="vendor-cell vendor-header">OpenAI</div>
-            <div class="vendor-cell vendor-header cohere-col">Cohere</div>
+  <div class="col-wide diagram-img-wrap">
+    <img src="https://raw.githubusercontent.com/Cozypet/mistral-workflows-runtime-pivot/main/images/diagram-09.png" alt="Same stack, three brands, one absence: Mistral, Anthropic, OpenAI ship every row, Cohere does not." class="diagram-img">
+  </div>
 
-            <div class="vendor-cell vendor-row-label">Orchestrator</div>
-            <div class="vendor-cell"><div class="vendor-primitive">Workflows</div><div class="vendor-primitive-sub">Temporal based</div></div>
-            <div class="vendor-cell"><div class="vendor-primitive">Managed Agents</div><div class="vendor-primitive-sub">Sessions API</div></div>
-            <div class="vendor-cell"><div class="vendor-primitive">Agents SDK</div><div class="vendor-primitive-sub">Runner loop</div></div>
-            <div class="vendor-cell cohere-col"><span class="absent-mark">not shipped</span></div>
-
-            <div class="vendor-cell vendor-row-label">Sandbox</div>
-            <div class="vendor-cell"><div class="vendor-primitive">Data plane in VPC</div><div class="vendor-primitive-sub">hybrid</div></div>
-            <div class="vendor-cell"><div class="vendor-primitive">Code execution</div><div class="vendor-primitive-sub">containerized</div></div>
-            <div class="vendor-cell"><div class="vendor-primitive">Sandbox Agents</div><div class="vendor-primitive-sub">hosted</div></div>
-            <div class="vendor-cell cohere-col"><span class="absent-mark">not shipped</span></div>
-
-            <div class="vendor-cell vendor-row-label">State</div>
-            <div class="vendor-cell"><div class="vendor-primitive">Event history</div><div class="vendor-primitive-sub">durable</div></div>
-            <div class="vendor-cell"><div class="vendor-primitive">Memory stores</div><div class="vendor-primitive-sub">+ checkpointing</div></div>
-            <div class="vendor-cell"><div class="vendor-primitive">Conversations API</div><div class="vendor-primitive-sub">threaded state</div></div>
-            <div class="vendor-cell cohere-col"><span class="absent-mark">not shipped</span></div>
-
-            <div class="vendor-cell vendor-row-label">Observability</div>
-            <div class="vendor-cell"><div class="vendor-primitive">Studio Explorer</div><div class="vendor-primitive-sub">OpenTelemetry</div></div>
-            <div class="vendor-cell"><div class="vendor-primitive">End to end tracing</div><div class="vendor-primitive-sub">native</div></div>
-            <div class="vendor-cell"><div class="vendor-primitive">Tracing</div><div class="vendor-primitive-sub">via SDK</div></div>
-            <div class="vendor-cell cohere-col"><span class="absent-mark">not shipped</span></div>
-
-            <div class="vendor-cell vendor-row-label">Identity</div>
-            <div class="vendor-cell"><div class="vendor-primitive">Vibe credentials</div><div class="vendor-primitive-sub">scoped</div></div>
-            <div class="vendor-cell"><div class="vendor-primitive">Credential vaults</div><div class="vendor-primitive-sub">scoped perms</div></div>
-            <div class="vendor-cell"><div class="vendor-primitive">Guardrails + scopes</div><div class="vendor-primitive-sub">parallel checks</div></div>
-            <div class="vendor-cell cohere-col"><div class="vendor-primitive">Per node license</div><div class="vendor-primitive-sub">deployment based</div></div>
-          </div>
         </div>
       </div>
       <div class="callout callout-neutral">Three labs moved up the stack. One did not. Twelve months.</div>
@@ -1001,19 +879,11 @@ body {
   <div class="col-text">
     <p>The vocabulary tells you everything. Anthropic calls it harness. Mistral calls it Workflow. OpenAI calls the loop Runner and the unit Agent. Three different words for one primitive. When three competing labs converge on the same primitive in the same twelve months, you are not watching three product decisions. You are watching a category form.</p>
   </div>
-
   <!-- DIAGRAM 10 -->
-  <div class="col-wide diagram-container">
-    <div class="card">
-      <div class="card-number">10 / 15</div>
-      <div class="card-title">One primitive, three brand names</div>
-      <div class="card-sub">When competing labs converge on the same primitive, you are not watching three product decisions. You are watching a category form.</div>
-      <div class="card-body">
-        <div class="vocab-bubbles">
-          <div class="vocab-bubble anthropic"><div class="vocab-lab">Anthropic</div><div class="vocab-word">Harness</div></div>
-          <div class="vocab-bubble mistral"><div class="vocab-lab">Mistral</div><div class="vocab-word">Workflow</div></div>
-          <div class="vocab-bubble openai"><div class="vocab-lab">OpenAI</div><div class="vocab-word">Runner + Agent</div></div>
-        </div>
+  <div class="col-wide diagram-img-wrap">
+    <img src="https://raw.githubusercontent.com/Cozypet/mistral-workflows-runtime-pivot/main/images/diagram-10.png" alt="Vocabulary convergence: harness, workflow, runner all describe one primitive." class="diagram-img">
+  </div>
+
         <div class="vocab-arrows">▼ &nbsp;&nbsp; ▼ &nbsp;&nbsp; ▼</div>
         <div class="vocab-target"><div class="vocab-target-tag">The same thing</div><div class="vocab-target-name">Managed agent loop with durable execution</div></div>
       </div>
@@ -1033,57 +903,11 @@ body {
     <p class="lead-in">Token revenue looks like the AI business. It is the loss leader for the AI business.</p>
     <p>Frontier model pricing dropped substantially in the last eighteen months. Mistral Small 4 ships at a price point that would have been impossible to predict in early 2024. GPT model pricing has compressed across the family. Anthropic's per token gross margin has tightened under competitive pressure. The trajectory is clear: tokens trend toward commodity infrastructure, the way bandwidth and storage did before them. Selling commodity infrastructure is a 10% gross margin business eventually.</p>
   </div>
-
   <!-- DIAGRAM 11 -->
-  <div class="col-wide diagram-container">
-    <div class="card">
-      <div class="card-number">11 / 15</div>
-      <div class="card-title">Why the labs moved up the stack</div>
-      <div class="card-sub">Token margin compresses. Runtime margin expands. The crossing point is roughly where the category formed.</div>
-      <div class="card-body">
-        <div class="chart-frame">
-          <div class="chart-legend">
-            <span><span class="legend-dot orange"></span>Runtime gross margin</span>
-            <span><span class="legend-dot blue"></span>Token gross margin</span>
-          </div>
-          <svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; display: block;">
-            <defs>
-              <linearGradient id="orangeFade" x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0%" stop-color="#d97757" stop-opacity="0.25"/>
-                <stop offset="100%" stop-color="#d97757" stop-opacity="0"/>
-              </linearGradient>
-              <linearGradient id="blueFade" x1="0" x2="0" y1="0" y2="1">
-                <stop offset="0%" stop-color="#6a9bcc" stop-opacity="0.2"/>
-                <stop offset="100%" stop-color="#6a9bcc" stop-opacity="0"/>
-              </linearGradient>
-            </defs>
-            <line x1="60" y1="40" x2="660" y2="40" stroke="#e8e6dc" stroke-width="1"/>
-            <line x1="60" y1="100" x2="660" y2="100" stroke="#e8e6dc" stroke-width="1"/>
-            <line x1="60" y1="160" x2="660" y2="160" stroke="#e8e6dc" stroke-width="1"/>
-            <line x1="60" y1="220" x2="660" y2="220" stroke="#e8e6dc" stroke-width="1"/>
-            <line x1="60" y1="260" x2="660" y2="260" stroke="#b0aea5" stroke-width="1.5"/>
-            <text x="50" y="46" text-anchor="end" font-family="IBM Plex Mono" font-size="11" fill="#8a8880">80%</text>
-            <text x="50" y="106" text-anchor="end" font-family="IBM Plex Mono" font-size="11" fill="#8a8880">60%</text>
-            <text x="50" y="166" text-anchor="end" font-family="IBM Plex Mono" font-size="11" fill="#8a8880">40%</text>
-            <text x="50" y="226" text-anchor="end" font-family="IBM Plex Mono" font-size="11" fill="#8a8880">20%</text>
-            <text x="50" y="264" text-anchor="end" font-family="IBM Plex Mono" font-size="11" fill="#8a8880">0%</text>
-            <text x="100" y="282" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#8a8880">2023</text>
-            <text x="240" y="282" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#8a8880">2024</text>
-            <text x="380" y="282" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#8a8880">2025</text>
-            <text x="520" y="282" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#8a8880">2026</text>
-            <text x="640" y="282" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#8a8880">2027</text>
-            <path d="M 100 60 Q 240 80, 380 140 T 640 250" stroke="#6a9bcc" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-            <path d="M 100 60 Q 240 80, 380 140 T 640 250 L 640 260 L 100 260 Z" fill="url(#blueFade)"/>
-            <path d="M 240 250 Q 380 200, 520 130 T 640 80" stroke="#d97757" stroke-width="2.5" fill="none" stroke-linecap="round"/>
-            <path d="M 240 250 Q 380 200, 520 130 T 640 80 L 640 260 L 240 260 Z" fill="url(#orangeFade)"/>
-            <circle cx="430" cy="155" r="5" fill="#141413"/>
-            <line x1="430" y1="155" x2="430" y2="40" stroke="#141413" stroke-width="1" stroke-dasharray="3 3"/>
-            <text x="438" y="38" font-family="IBM Plex Mono" font-size="12" font-weight="500" fill="#141413">Category forms here</text>
-            <text x="630" y="248" font-family="IBM Plex Sans" font-size="13" font-weight="600" fill="#6a9bcc" text-anchor="end">tokens</text>
-            <text x="630" y="82" font-family="IBM Plex Sans" font-size="13" font-weight="600" fill="#d97757" text-anchor="end">runtime</text>
-          </svg>
-        </div>
-      </div>
+  <div class="col-wide diagram-img-wrap">
+    <img src="https://raw.githubusercontent.com/Cozypet/mistral-workflows-runtime-pivot/main/images/diagram-11.png" alt="Margin shift: token margin compressing, runtime margin expanding, crossing point where the category forms." class="diagram-img">
+  </div>
+
       <div class="callout callout-orange">Curve is directional, not measured. The shape is the argument.</div>
       <div class="attribution">Created by Han HELOIR YAN</div>
     </div>
@@ -1093,27 +917,11 @@ body {
     <p>Runtime is a different business entirely. A Workflows contract at a regulated bank is multi year, six figure annual recurring revenue, with switching costs measured in months of platform engineering. A Managed Agents deployment at a Stripe or a Ramp is the same shape. Tokens are switchable in an hour. Runtime contracts last three to five years and grow inside the account because every new agent the customer ships rides on the same substrate.</p>
     <p>The asymmetry is brutal. A token customer might generate hundreds to maybe ten thousand dollars of annual revenue through the API. A regulated enterprise on a managed runtime contract generates hundreds of thousands to single digit millions from the same workload, at higher gross margin, multi year duration, and lower marginal acquisition cost because the existing token relationship is what produced the deal in the first place. If you are a frontier lab CFO, you do not run the math twice. You move up the stack.</p>
   </div>
-
   <!-- DIAGRAM 12 -->
-  <div class="col-wide diagram-container">
-    <div class="card">
-      <div class="card-number">12 / 15</div>
-      <div class="card-title">Where the revenue comes from now</div>
-      <div class="card-sub">Same labs, two years apart. The shift from token consumers to platform contracts is the business reason for everything else in this article.</div>
-      <div class="card-body">
-        <div class="pies">
-          <div class="pie-card">
-            <div class="pie-year">2024</div>
-            <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" style="width: 140px; height: 140px;">
-              <circle cx="80" cy="80" r="68" fill="#6a9bcc"/>
-              <path d="M 80 80 L 80 12 A 68 68 0 0 1 144.69 102.91 Z" fill="#d97757"/>
-              <path d="M 80 80 L 144.69 102.91 A 68 68 0 0 1 137.45 117.84 Z" fill="#141413"/>
-            </svg>
-            <div class="pie-legend">
-              <div class="pie-legend-row"><span class="label"><span class="swatch" style="background:#6a9bcc;"></span>Individual API users</span><span>80%</span></div>
-              <div class="pie-legend-row"><span class="label"><span class="swatch" style="background:#d97757;"></span>Startups</span><span>15%</span></div>
-              <div class="pie-legend-row"><span class="label"><span class="swatch" style="background:#141413;"></span>Enterprise platform</span><span>5%</span></div>
-            </div>
+  <div class="col-wide diagram-img-wrap">
+    <img src="https://raw.githubusercontent.com/Cozypet/mistral-workflows-runtime-pivot/main/images/diagram-12.png" alt="Customer composition shift from 2024 to 2026: enterprise platform contracts replace individual API users." class="diagram-img">
+  </div>
+
           </div>
           <div class="pie-card">
             <div class="pie-year">2026</div>
@@ -1146,20 +954,11 @@ body {
     <p><strong>If you build agents in production</strong>, the first question on every new project changes. It used to be which framework do I use. It is now which lab am I anchoring to. Frameworks are how you write the agent. The lab's runtime is where the agent lives. Pick the lab first, the framework second. Concrete signal: if your platform team estimates more than three weeks of engineering to ship retries, audit, and human approval, you are reinventing a managed service that already exists. Buy it. Use that team for differentiated work.</p>
     <p><strong>If you architect platforms</strong>, framework choice is no longer a productivity question. It is a sovereignty question. Workflows runs Mistral. Managed Agents runs Claude. Agent Builder runs OpenAI. Picking one means committing your durable execution layer to one model family for the contract duration. The hybrid pattern becomes standard: managed runtime for the primary model family, framework abstraction for the long tail of fallback and specialized models. Plan for both. Documents that recommend a single runtime will look naive in eighteen months.</p>
   </div>
-
   <!-- DIAGRAM 13 -->
-  <div class="col-wide diagram-container">
-    <div class="card">
-      <div class="card-number">13 / 15</div>
-      <div class="card-title">Three audiences, three different questions</div>
-      <div class="card-sub">The question that started every new project changed. Different question for builders, for architects, for capital allocators.</div>
-      <div class="card-body">
-        <div class="shift-grid">
-          <div class="shift-col builder">
-            <div class="shift-persona">Builder</div>
-            <div class="shift-pair"><div class="shift-when">Was</div><div class="shift-q was">Which framework do I use?</div></div>
-            <div class="shift-pair"><div class="shift-when">Now</div><div class="shift-q">Which lab am I anchoring to?</div></div>
-          </div>
+  <div class="col-wide diagram-img-wrap">
+    <img src="https://raw.githubusercontent.com/Cozypet/mistral-workflows-runtime-pivot/main/images/diagram-13.png" alt="Three audiences, three different questions: builder, architect, capital allocator." class="diagram-img">
+  </div>
+
           <div class="shift-col architect">
             <div class="shift-persona">Architect</div>
             <div class="shift-pair"><div class="shift-when">Was</div><div class="shift-q was">A productivity tradeoff.</div></div>
@@ -1179,26 +978,11 @@ body {
   <div class="col-text">
     <p><strong>If you allocate capital</strong>, the orchestration layer just got three new incumbents who already own the model layer. LangChain bet on orchestration as the moat. Temporal bet on durable execution as the moat. Both raised at multi hundred million dollar valuations. Both are now competing with companies whose models they wrap. The portable companies will win the layer the labs cannot ship: sovereign and on prem deployments, multi LLM portability, and the framework ergonomics that no managed runtime currently matches. The companies that compete head to head with managed runtimes on the same axis (durable execution at scale, observability, audit) will be priced out.</p>
   </div>
-
   <!-- DIAGRAM 14 -->
-  <div class="col-wide diagram-container">
-    <div class="card">
-      <div class="card-number">14 / 15</div>
-      <div class="card-title">Where the companies actually sit</div>
-      <div class="card-sub">Two axes that matter: how many models you support, and whether you ship sovereign or managed deployment. The labs own one quadrant. The frameworks own another. Cohere sits where the market is shrinking.</div>
-      <div class="card-body">
-        <div class="map-frame">
-          <div class="map-y-axis">↑ Multi LLM portability</div>
-          <div class="map-quadrants">
-            <div class="map-quadrant q1">
-              <div>
-                <div class="map-quadrant-label">Multi LLM · Sovereign</div>
-                <div class="map-companies">
-                  <div class="map-company">LangGraph</div>
-                  <div class="map-company">CrewAI</div>
-                  <div class="map-company">AutoGen</div>
-                  <div class="map-company">Pydantic AI</div>
-                </div>
+  <div class="col-wide diagram-img-wrap">
+    <img src="https://raw.githubusercontent.com/Cozypet/mistral-workflows-runtime-pivot/main/images/diagram-14.png" alt="Market map of orchestration layer: labs own the single model + managed quadrant, Cohere sits where the market shrinks." class="diagram-img">
+  </div>
+
               </div>
               <div class="map-tagline">crowded, framework territory</div>
             </div>
@@ -1257,39 +1041,11 @@ body {
     <p>The self hosted story is partial. The hybrid control plane plus customer VPC data plane covers most regulated deployments, but it is not fully air gapped. The control plane phones home for orchestration coordination. For genuinely sovereign environments (defense, intelligence, certain national infrastructure), you will need a different architecture and Mistral has not announced one.</p>
     <p>Ecosystem maturity is the youngest gap. LangGraph has hundreds of community integrations. Workflows has the Mistral surface, plus what Connectors covers, plus what enterprises build internally. This will close in twelve to eighteen months but today it is real friction. If your agent depends on niche third party tools that have a LangGraph adapter and not a Workflows one, factor in the integration work.</p>
   </div>
-
   <!-- DIAGRAM 15 -->
-  <div class="col-wide diagram-container">
-    <div class="card">
-      <div class="card-number">15 / 15</div>
-      <div class="card-title">What Workflows does not solve</div>
-      <div class="card-sub">Every category forming announcement is also a list of things not yet shipped. Read the gaps as carefully as the features.</div>
-      <div class="card-body">
-        <div class="gap-table">
-          <div class="gap-cell header">The gap</div>
-          <div class="gap-cell header">The workaround</div>
-          <div class="gap-cell header">When it closes</div>
+  <div class="col-wide diagram-img-wrap">
+    <img src="https://raw.githubusercontent.com/Cozypet/mistral-workflows-runtime-pivot/main/images/diagram-15.png" alt="Gap analysis: what Workflows does not solve and when each gap might close." class="diagram-img">
+  </div>
 
-          <div class="gap-cell"><div class="gap-name">Multi LLM coverage</div></div>
-          <div class="gap-cell gap-fix">Run Mistral on Workflows. Use Managed Agents or Agents SDK for Claude or GPT. Framework abstraction on top of both.</div>
-          <div class="gap-cell"><span class="gap-when never">Likely never</span></div>
-
-          <div class="gap-cell"><div class="gap-name">Pricing opacity</div></div>
-          <div class="gap-cell gap-fix">Enterprise procurement only. Plan for sales cycle, not self serve.</div>
-          <div class="gap-cell"><span class="gap-when soon">12 to 18 mo</span></div>
-
-          <div class="gap-cell"><div class="gap-name">Temporal lock in</div></div>
-          <div class="gap-cell gap-fix">Treat like a primary database choice. Mistral's LLM extensions are not portable to self hosted Temporal.</div>
-          <div class="gap-cell"><span class="gap-when never">Architectural</span></div>
-
-          <div class="gap-cell"><div class="gap-name">Self hosted (air gap)</div></div>
-          <div class="gap-cell gap-fix">Hybrid VPC covers most regulated cases. Fully air gapped not supported. Defense and intelligence need different architecture.</div>
-          <div class="gap-cell"><span class="gap-when unknown">Unannounced</span></div>
-
-          <div class="gap-cell"><div class="gap-name">Ecosystem maturity</div></div>
-          <div class="gap-cell gap-fix">LangGraph has hundreds of integrations. Workflows has Connectors plus internal builds. Niche third party tools require integration work.</div>
-          <div class="gap-cell"><span class="gap-when soon">12 to 18 mo</span></div>
-        </div>
       </div>
       <div class="callout callout-neutral">Gaps define the addressable market for the thesis. They do not undermine it.</div>
       <div class="attribution">Created by Han HELOIR YAN</div>
