@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mistral shipped Workflows. The real story is that model labs are no longer model labs.</title>
+<meta name="description" content="Three frontier labs pivoted to runtime in twelve months. One did not. Here is what dies and what gets built.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500;600&family=IBM+Plex+Sans:wght@300;400;500;600;700;800&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --dark: #141413;
+  --dark-soft: #2d2d2a;
+  --dark-muted: #5c5b55;
+  --dark-faint: #8a8880;
+  --mid-gray: #b0aea5;
+  --light-gray: #e8e6dc;
+  --border: #e0ded6;
+  --border-soft: #eae8e2;
+  --light: #faf9f5;
+  --warm-bg: #f2f1ed;
+  --orange: #d97757;
+  --orange-soft: #faf0eb;
+  --orange-mid: #ecc4b3;
+  --blue: #6a9bcc;
+  --blue-soft: #eef4f9;
+  --blue-mid: #b8d4e8;
+  --green: #788c5d;
+  --green-soft: #f0f3ec;
+  --green-mid: #c0ccae;
+  --red: #b54a3a;
+  --red-soft: #f9efed;
+  --amber: #b8923e;
+  --amber-soft: #f9f3e6;
+  --amber-mid: #dfc88e;
+  --shadow-sm: 0 1px 3px rgba(20,20,19,0.04), 0 1px 2px rgba(20,20,19,0.03);
+  --shadow-md: 0 4px 14px rgba(20,20,19,0.06), 0 1px 4px rgba(20,20,19,0.03);
+  --shadow-lg: 0 10px 30px rgba(20,20,19,0.08), 0 2px 6px rgba(20,20,19,0.04);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--warm-bg);
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--dark);
+  font-weight: 400;
+  line-height: 1.65;
+  font-size: 17px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ============ LAYOUT ============ */
+.page { width: 100%; }
+.col-text {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+.col-wide {
+  max-width: 800px;
+  margin: 36px auto;
+  padding: 0 24px;
+}
+
+/* ============ HERO ============ */
+.hero {
+  background: var(--light);
+  border-bottom: 1px solid var(--border);
+  padding: 80px 0 64px;
+}
+.hero-meta {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 24px;
+  font-weight: 500;
+}
+.hero h1 {
+  font-size: 44px;
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0 0 22px;
+  color: var(--dark);
+}
+.hero-sub {
+  font-family: 'IBM Plex Serif', Georgia, serif;
+  font-style: italic;
+  font-size: 21px;
+  line-height: 1.4;
+  color: var(--dark-muted);
+  margin: 0 0 36px;
+  font-weight: 400;
+}
+.hero-byline {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+.byline-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--orange) 0%, var(--blue) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--light);
+  font-weight: 700;
+  font-size: 16px;
+  font-family: 'IBM Plex Sans', sans-serif;
+}
+.byline-info { display: flex; flex-direction: column; gap: 1px; }
+.byline-name { font-weight: 600; font-size: 15px; color: var(--dark); }
+.byline-detail { font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: var(--dark-faint); letter-spacing: 0.3px; }
+
+/* ============ ARTICLE PROSE ============ */
+.article { padding: 56px 0 80px; }
+.article h2 {
+  font-size: 32px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin: 64px 0 24px;
+  color: var(--dark);
+}
+.article h2:first-child { margin-top: 0; }
+.article p {
+  font-size: 18px;
+  line-height: 1.7;
+  margin: 0 0 22px;
+  color: var(--dark-soft);
+}
+.article p strong { color: var(--dark); font-weight: 600; }
+.article .lead-in {
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--dark);
+  line-height: 1.5;
+  margin: 0 0 24px;
+}
+.article a {
+  color: var(--orange);
+  text-decoration: none;
+  border-bottom: 1px solid var(--orange-mid);
+  transition: border-color 0.15s;
+}
+.article a:hover { border-bottom-color: var(--orange); }
+.section-rule {
+  width: 60px;
+  height: 2px;
+  background: var(--orange);
+  margin: 64px auto;
+  opacity: 0.5;
+}
+
+/* ============ CTA CALLOUT ============ */
+.cta-box {
+  background: var(--orange-soft);
+  border: 1px solid var(--orange-mid);
+  border-left: 3px solid var(--orange);
+  border-radius: 6px;
+  padding: 22px 26px;
+  margin: 40px 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--dark-soft);
+}
+.cta-box a { color: var(--orange); font-weight: 500; }
+
+/* ============ CODE BLOCK ============ */
+.code-block {
+  background: var(--dark);
+  border-radius: 8px;
+  padding: 24px 28px;
+  margin: 32px 0;
+  overflow-x: auto;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--dark-soft);
+}
+.code-block pre {
+  margin: 0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #e8e6dc;
+  font-weight: 400;
+}
+.code-block .kw { color: #ecc4b3; }
+.code-block .fn { color: #b8d4e8; }
+.code-block .str { color: #c0ccae; }
+.code-block .cm { color: #8a8880; font-style: italic; }
+.code-block .dec { color: #dfc88e; }
+.code-block .cls { color: #ecc4b3; font-weight: 500; }
+
+/* ============ DIAGRAM CONTAINER ============ */
+.diagram-container { margin: 48px auto; }
+.card {
+  background: var(--light);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow-md);
+  padding: 36px 32px 24px;
+  position: relative;
+}
+.card-number {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--mid-gray);
+  letter-spacing: 0.8px;
+}
+.card-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--dark);
+  line-height: 1.25;
+  margin: 0 80px 8px 0;
+  letter-spacing: -0.01em;
+}
+.card-sub {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--dark-muted);
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+.card-body { margin: 24px 0 16px; }
+.callout {
+  border-radius: 6px;
+  padding: 11px 16px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.5;
+  text-align: center;
+  margin-top: 22px;
+}
+.callout-blue { background: var(--blue-soft); color: var(--blue); border: 1px solid var(--blue-mid); }
+.callout-green { background: var(--green-soft); color: var(--green); border: 1px solid var(--green-mid); }
+.callout-orange { background: var(--orange-soft); color: var(--orange); border: 1px solid var(--orange-mid); }
+.callout-neutral { background: var(--light); color: var(--dark-soft); border: 1px solid var(--border); }
+.attribution {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10.5px;
+  color: var(--mid-gray);
+  text-align: center;
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-soft);
+  letter-spacing: 0.5px;
+}
+.tag {
+  display: inline-block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 100px;
+}
+.tag-orange { background: var(--orange-soft); color: var(--orange); border: 1px solid var(--orange-mid); }
+.tag-blue { background: var(--blue-soft); color: var(--blue); border: 1px solid var(--blue-mid); }
+.tag-green { background: var(--green-soft); color: var(--green); border: 1px solid var(--green-mid); }
+.tag-neutral { background: var(--light); color: var(--dark-muted); border: 1px solid var(--border); }
+
+/* --- D1: production wall --- */
+.wall { display: grid; grid-template-columns: 1fr 56px 1fr; gap: 0; align-items: stretch; }
+.wall-col { background: var(--light); border: 1px solid var(--border); border-radius: 6px; padding: 18px 16px; box-shadow: var(--shadow-sm); }
+.wall-col h4 { font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.8px; text-transform: uppercase; margin: 0 0 14px; }
+.wall-col.framework h4 { color: var(--blue); }
+.wall-col.production h4 { color: var(--orange); }
+.wall-item { font-size: 13.5px; font-weight: 400; color: var(--dark-soft); padding: 6px 0; border-bottom: 1px solid var(--border-soft); display: flex; align-items: center; gap: 9px; }
+.wall-item:last-child { border-bottom: none; }
+.wall-gap { display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; }
+.wall-gap-line { width: 2px; flex: 1; background: var(--orange); opacity: 0.35; }
+.wall-gap-label { position: absolute; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; font-weight: 500; color: var(--orange); text-align: center; background: var(--light); padding: 6px 4px; letter-spacing: 0.3px; line-height: 1.3; text-transform: uppercase; width: 52px; }
+
+/* --- D2: studio primitives --- */
+.studio-stack { display: flex; flex-direction: column; gap: 12px; }
+.studio-row { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 10px; }
+.studio-piece { background: var(--light); border: 1px solid var(--border); border-radius: 6px; padding: 12px 10px; text-align: center; box-shadow: var(--shadow-sm); }
+.studio-piece-icon { width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 6px; }
+.studio-piece-icon.blue { background: var(--blue-soft); }
+.studio-piece-icon.green { background: var(--green-soft); }
+.studio-piece-icon.amber { background: var(--amber-soft); }
+.studio-piece-icon.neutral { background: var(--light-gray); }
+.studio-piece-name { font-size: 13.5px; font-weight: 600; color: var(--dark); }
+.studio-piece-sub { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--dark-faint); margin-top: 2px; }
+.studio-connectors { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; height: 22px; position: relative; }
+.studio-connectors::before { content: ''; position: absolute; bottom: 0; left: 12.5%; right: 12.5%; height: 1.5px; background: var(--light-gray); }
+.studio-connectors::after { content: ''; position: absolute; bottom: 0; left: 50%; width: 1.5px; height: 22px; background: var(--light-gray); transform: translateX(-50%); }
+.studio-connector-vert { position: relative; }
+.studio-connector-vert::before { content: ''; position: absolute; left: 50%; top: 0; width: 1.5px; height: 100%; background: var(--light-gray); transform: translateX(-50%); }
+.studio-base { background: var(--orange); color: var(--light); padding: 20px 22px; border-radius: 6px; text-align: center; box-shadow: var(--shadow-sm); }
+.studio-base-tag { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.9px; text-transform: uppercase; opacity: 0.88; margin-bottom: 3px; }
+.studio-base-name { font-size: 20px; font-weight: 700; letter-spacing: -0.01em; }
+.studio-base-desc { font-family: 'IBM Plex Mono', monospace; font-size: 12px; font-weight: 400; opacity: 0.92; margin-top: 5px; }
+
+/* --- D3: customer composition --- */
+.cust-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.cust-card { background: var(--light); border: 1px solid var(--border); border-radius: 6px; padding: 13px 13px 11px; box-shadow: var(--shadow-sm); }
+.cust-name { font-size: 14px; font-weight: 700; color: var(--dark); margin-bottom: 7px; }
+.cust-meta { display: flex; flex-direction: column; gap: 4px; }
+.cust-meta-row { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--dark-muted); display: flex; justify-content: space-between; }
+.cust-meta-row span:first-child { color: var(--dark-faint); }
+.cust-summary { margin-top: 16px; background: var(--orange-soft); border: 1px solid var(--orange-mid); border-radius: 6px; padding: 13px 15px; }
+.cust-summary-row { font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: var(--dark-soft); padding: 3px 0; }
+.cust-summary-row strong { color: var(--orange); font-weight: 600; }
+
+/* --- D4: temporal primitives --- */
+.temp-flow { background: var(--light); border: 1px solid var(--border); border-radius: 6px; padding: 22px 18px; box-shadow: var(--shadow-sm); }
+.temp-row { display: flex; gap: 10px; align-items: center; justify-content: center; margin: 6px 0; flex-wrap: wrap; }
+.temp-node { background: var(--light); border: 1px solid var(--border); border-radius: 6px; padding: 9px 13px; text-align: center; min-width: 122px; box-shadow: var(--shadow-sm); }
+.temp-node.blue { border-color: var(--blue-mid); background: var(--blue-soft); }
+.temp-node.orange { border-color: var(--orange-mid); background: var(--orange-soft); }
+.temp-node.green { border-color: var(--green-mid); background: var(--green-soft); }
+.temp-node.gray { border-color: var(--border); background: var(--warm-bg); }
+.temp-node-name { font-size: 13.5px; font-weight: 600; color: var(--dark); }
+.temp-node-tag { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; font-weight: 400; color: var(--dark-muted); margin-top: 2px; letter-spacing: 0.3px; }
+.temp-arrow { font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--mid-gray); }
+.temp-crash { margin-top: 12px; padding: 11px 14px; background: var(--red-soft); border: 1px dashed var(--red); border-radius: 6px; text-align: center; font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: var(--red); line-height: 1.5; }
+
+/* --- D5: what mistral added --- */
+.added-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.added-core { background: var(--dark); color: var(--light); border-radius: 6px; padding: 20px 14px; text-align: center; box-shadow: var(--shadow-sm); }
+.added-core-tag { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.9px; text-transform: uppercase; opacity: 0.7; margin-bottom: 3px; }
+.added-core-name { font-size: 17px; font-weight: 700; }
+.added-piece { background: var(--orange-soft); border: 1px solid var(--orange-mid); border-radius: 6px; padding: 13px 13px; box-shadow: var(--shadow-sm); }
+.added-piece-name { font-size: 13.5px; font-weight: 600; color: var(--orange); margin-bottom: 4px; }
+.added-piece-desc { font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: var(--dark-muted); line-height: 1.45; }
+
+/* --- D6: kyc workflow + event history --- */
+.kyc-track { background: var(--light); border: 1px solid var(--border); border-radius: 6px; padding: 16px 12px; margin-bottom: 12px; box-shadow: var(--shadow-sm); }
+.kyc-track-label { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.9px; text-transform: uppercase; margin-bottom: 12px; }
+.kyc-track-label.workflow { color: var(--blue); }
+.kyc-track-label.history { color: var(--green); }
+.kyc-steps { display: flex; align-items: stretch; gap: 5px; }
+.kyc-step { flex: 1; background: var(--blue-soft); border: 1px solid var(--blue-mid); border-radius: 5px; padding: 8px 5px; text-align: center; font-size: 11.5px; font-weight: 600; color: var(--blue); line-height: 1.3; min-width: 0; }
+.kyc-step.crash { background: var(--red-soft); border-color: var(--red); border-style: dashed; color: var(--red); }
+.kyc-step.hist { background: var(--green-soft); border-color: var(--green-mid); color: var(--green); font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 10.5px; }
+.kyc-step.hist-skip { background: var(--warm-bg); border-color: var(--border); border-style: dashed; color: var(--dark-faint); font-family: 'IBM Plex Mono', monospace; font-weight: 400; font-size: 10.5px; }
+
+/* --- D7: pincer --- */
+.pincer-pressure { background: var(--orange-soft); border: 1px solid var(--orange-mid); border-radius: 6px; padding: 13px 15px; display: flex; flex-direction: column; gap: 9px; box-shadow: var(--shadow-sm); }
+.pincer-pressure-label { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.9px; text-transform: uppercase; color: var(--orange); }
+.pincer-pressure-items { display: flex; gap: 7px; flex-wrap: wrap; }
+.pincer-arrow { text-align: center; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--orange); padding: 7px 0; font-weight: 500; }
+.pincer-frameworks { background: var(--warm-bg); border: 1px solid var(--border); border-radius: 6px; padding: 16px 15px; text-align: center; box-shadow: inset 0 1px 3px rgba(20,20,19,0.05); }
+.pincer-frameworks-label { font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.9px; text-transform: uppercase; color: var(--dark-muted); margin-bottom: 9px; }
+.pincer-frameworks-items { display: flex; gap: 7px; justify-content: center; flex-wrap: wrap; }
+.pincer-bottom { background: var(--blue-soft); border: 1px solid var(--blue-mid); border-radius: 6px; padding: 13px 15px; display: flex; flex-direction: column; gap: 9px; box-shadow: var(--shadow-sm); }
+.pincer-bottom .pincer-pressure-label { color: var(--blue); }
+.pincer-arrow.bottom { color: var(--blue); }
+
+/* --- D8: stack ownership --- */
+.stack-layers { display: flex; flex-direction: column; gap: 4px; }
+.stack-layer { display: grid; grid-template-columns: 130px 1fr; border-radius: 5px; overflow: hidden; border: 1px solid var(--border); box-shadow: var(--shadow-sm); }
+.stack-layer-name { background: var(--light); padding: 11px 13px; font-size: 13.5px; font-weight: 600; color: var(--dark); border-right: 1px solid var(--border); }
+.stack-layer-who { padding: 11px 13px; font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; font-weight: 400; display: flex; align-items: center; justify-content: space-between; }
+.stack-layer.lab .stack-layer-who { background: var(--orange-soft); color: var(--orange); }
+.stack-layer.framework .stack-layer-who { background: var(--blue-soft); color: var(--blue); }
+.stack-layer.app .stack-layer-who { background: var(--warm-bg); color: var(--dark-muted); }
+
+/* --- D9: vendor parallel --- */
+.vendor-scroll { overflow-x: auto; margin: 0 -4px; padding: 0 4px 4px; }
+.vendor-table { display: grid; grid-template-columns: 105px repeat(4, minmax(135px, 1fr)); border: 1px solid var(--border); border-radius: 6px; overflow: hidden; box-shadow: var(--shadow-sm); min-width: 680px; }
+.vendor-cell { padding: 11px 11px; font-size: 12.5px; border-right: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft); background: var(--light); }
+.vendor-cell:nth-child(5n) { border-right: none; }
+.vendor-cell.cohere-col { background: #fbfaf6; }
+.vendor-header { background: var(--dark); color: var(--light); font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; border-right-color: rgba(255,255,255,0.1); }
+.vendor-header.cohere-col { background: #3a3835; color: var(--light); }
+.vendor-row-label { background: var(--warm-bg); font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 500; color: var(--dark-muted); letter-spacing: 0.4px; text-transform: uppercase; }
+.vendor-primitive { font-weight: 600; color: var(--dark); }
+.vendor-primitive-sub { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--dark-faint); margin-top: 2px; }
+.absent-mark { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--mid-gray); letter-spacing: 0.4px; }
+
+/* --- D10: vocabulary --- */
+.vocab-bubbles { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.vocab-bubble { background: var(--light); border: 1px solid var(--border); border-radius: 6px; padding: 15px 13px; text-align: center; box-shadow: var(--shadow-sm); }
+.vocab-bubble.mistral { border-color: var(--orange-mid); }
+.vocab-bubble.anthropic { border-color: var(--blue-mid); }
+.vocab-bubble.openai { border-color: var(--green-mid); }
+.vocab-lab { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.9px; text-transform: uppercase; margin-bottom: 7px; }
+.vocab-bubble.mistral .vocab-lab { color: var(--orange); }
+.vocab-bubble.anthropic .vocab-lab { color: var(--blue); }
+.vocab-bubble.openai .vocab-lab { color: var(--green); }
+.vocab-word { font-size: 17px; font-weight: 700; color: var(--dark); letter-spacing: -0.01em; }
+.vocab-arrows { text-align: center; font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: var(--mid-gray); margin: 5px 0 10px; }
+.vocab-target { background: var(--dark); color: var(--light); border-radius: 6px; padding: 16px 18px; text-align: center; box-shadow: var(--shadow-sm); }
+.vocab-target-tag { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.9px; text-transform: uppercase; opacity: 0.7; margin-bottom: 3px; }
+.vocab-target-name { font-size: 17px; font-weight: 700; }
+
+/* --- D11: margin shift --- */
+.chart-frame { background: var(--light); border: 1px solid var(--border); border-radius: 6px; padding: 22px 22px 14px; box-shadow: var(--shadow-sm); }
+.chart-legend { display: flex; gap: 16px; margin-bottom: 10px; font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; }
+.legend-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; vertical-align: middle; }
+.legend-dot.orange { background: var(--orange); }
+.legend-dot.blue { background: var(--blue); }
+
+/* --- D12: pies --- */
+.pies { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.pie-card { background: var(--light); border: 1px solid var(--border); border-radius: 6px; padding: 16px; text-align: center; box-shadow: var(--shadow-sm); }
+.pie-year { font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.9px; text-transform: uppercase; color: var(--dark-muted); margin-bottom: 7px; }
+.pie-legend { text-align: left; margin-top: 11px; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; }
+.pie-legend-row { display: flex; justify-content: space-between; padding: 2px 0; color: var(--dark-soft); }
+.pie-legend-row .label { display: flex; align-items: center; gap: 5px; }
+.pie-legend-row .swatch { width: 8px; height: 8px; border-radius: 2px; }
+
+/* --- D13: shift --- */
+.shift-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.shift-col { background: var(--light); border: 1px solid var(--border); border-radius: 6px; padding: 15px 13px; box-shadow: var(--shadow-sm); }
+.shift-persona { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.9px; text-transform: uppercase; margin-bottom: 12px; }
+.shift-col.builder .shift-persona { color: var(--orange); }
+.shift-col.architect .shift-persona { color: var(--blue); }
+.shift-col.capital .shift-persona { color: var(--green); }
+.shift-pair { margin-bottom: 11px; }
+.shift-pair:last-child { margin-bottom: 0; }
+.shift-when { font-family: 'IBM Plex Mono', monospace; font-size: 9.5px; font-weight: 500; letter-spacing: 0.7px; text-transform: uppercase; color: var(--dark-faint); margin-bottom: 3px; }
+.shift-q { font-size: 12.5px; font-weight: 600; color: var(--dark); line-height: 1.35; }
+.shift-q.was { color: var(--dark-muted); font-weight: 400; text-decoration: line-through; text-decoration-color: var(--dark-faint); text-decoration-thickness: 1px; }
+
+/* --- D14: map --- */
+.map-frame { background: var(--light); border: 1px solid var(--border); border-radius: 6px; padding: 18px; box-shadow: var(--shadow-sm); }
+.map-quadrants { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 1.5px; background: var(--light-gray); border-radius: 4px; overflow: hidden; }
+.map-quadrant { background: var(--light); padding: 14px 13px; min-height: 130px; display: flex; flex-direction: column; justify-content: space-between; }
+.map-quadrant-label { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; margin-bottom: 8px; }
+.map-quadrant.q1 .map-quadrant-label { color: var(--blue); }
+.map-quadrant.q2 .map-quadrant-label { color: var(--dark-muted); }
+.map-quadrant.q3 .map-quadrant-label { color: var(--dark-muted); }
+.map-quadrant.q4 .map-quadrant-label { color: var(--orange); }
+.map-companies { display: flex; flex-direction: column; gap: 3px; }
+.map-company { font-size: 12.5px; font-weight: 600; color: var(--dark); }
+.map-company.cohere { color: var(--red); }
+.map-tagline { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; color: var(--dark-faint); margin-top: 5px; }
+.map-axes { display: flex; justify-content: space-between; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.6px; text-transform: uppercase; color: var(--dark-muted); margin-top: 9px; padding: 0 8px; }
+.map-y-axis { text-align: center; font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; letter-spacing: 0.6px; text-transform: uppercase; color: var(--dark-muted); margin-bottom: 9px; }
+
+/* --- D15: gap table --- */
+.gap-table { display: grid; grid-template-columns: 1.4fr 1.6fr 1fr; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; box-shadow: var(--shadow-sm); }
+.gap-cell { padding: 13px 13px; font-size: 12.5px; border-right: 1px solid var(--border-soft); border-bottom: 1px solid var(--border-soft); background: var(--light); }
+.gap-cell:nth-child(3n) { border-right: none; }
+.gap-cell.header { background: var(--dark); color: var(--light); font-family: 'IBM Plex Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.6px; text-transform: uppercase; border-right-color: rgba(255,255,255,0.1); }
+.gap-name { font-weight: 600; color: var(--dark); }
+.gap-fix { font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; color: var(--dark-muted); line-height: 1.45; }
+.gap-when { font-family: 'IBM Plex Mono', monospace; font-size: 10.5px; font-weight: 500; letter-spacing: 0.4px; text-transform: uppercase; }
+.gap-when.never { color: var(--red); }
+.gap-when.soon { color: var(--green); }
+.gap-when.unknown { color: var(--amber); }
+
+/* ============ KICKER QUOTE (mid article emphasis) ============ */
+.kicker {
+  font-family: 'IBM Plex Serif', Georgia, serif;
+  font-size: 26px;
+  line-height: 1.35;
+  font-weight: 500;
+  font-style: italic;
+  color: var(--dark);
+  border-left: 3px solid var(--orange);
+  padding: 8px 0 8px 28px;
+  margin: 40px 0;
+}
+
+/* ============ CREDITS ============ */
+.credits {
+  background: var(--dark);
+  color: var(--light);
+  padding: 72px 0 80px;
+  margin-top: 80px;
+}
+.credits h2 {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0 0 24px;
+  color: var(--light);
+}
+.credits p { color: rgba(250,249,245,0.7); margin: 0 0 16px; font-size: 15px; line-height: 1.6; }
+.credits a { color: var(--orange-mid); border-bottom: 1px solid rgba(236,196,179,0.3); text-decoration: none; }
+.credits a:hover { color: var(--orange); border-bottom-color: var(--orange); }
+.credits-list { list-style: none; padding: 0; margin: 0; }
+.credits-list li { padding: 14px 0; border-bottom: 1px solid rgba(250,249,245,0.08); font-size: 14.5px; line-height: 1.55; color: rgba(250,249,245,0.75); }
+.credits-list li:last-child { border-bottom: none; }
+.credits-list li strong { color: var(--light); font-weight: 600; }
+.credits-foot { margin-top: 36px; padding-top: 28px; border-top: 1px solid rgba(250,249,245,0.1); font-family: 'IBM Plex Mono', monospace; font-size: 11.5px; letter-spacing: 0.5px; color: rgba(250,249,245,0.5); }
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 720px) {
+  .hero { padding: 56px 0 44px; }
+  .hero h1 { font-size: 30px; }
+  .hero-sub { font-size: 17px; }
+  .col-text, .col-wide { padding: 0 20px; }
+  .article { padding: 36px 0 60px; }
+  .article h2 { font-size: 24px; margin: 48px 0 18px; }
+  .article p, .article .lead-in { font-size: 16.5px; }
+  .card { padding: 26px 18px 20px; }
+  .card-title { font-size: 18px; margin-right: 70px; }
+  .card-sub { font-size: 13px; }
+  .kicker { font-size: 20px; padding-left: 18px; margin: 32px 0; }
+  .wall { grid-template-columns: 1fr; }
+  .wall-gap { display: none; }
+  .studio-row { grid-template-columns: 1fr 1fr; }
+  .cust-grid { grid-template-columns: 1fr 1fr; }
+  .added-grid { grid-template-columns: 1fr; }
+  .pies { grid-template-columns: 1fr; }
+  .shift-grid { grid-template-columns: 1fr; }
+  .vocab-bubbles { grid-template-columns: 1fr; }
+  .gap-table { grid-template-columns: 1fr 1fr; }
+  .gap-table .gap-cell:nth-child(3n) { display: none; }
+  .code-block { padding: 18px 16px; }
+  .code-block pre { font-size: 12px; }
+  .credits { padding: 52px 0 60px; }
+}
+</style>
+</head>
+<body>
+
+<!-- =============== HERO =============== -->
+<section class="hero">
+  <div class="col-text">
+    <div class="hero-meta">Runtime · April 28, 2026 · 14 min read</div>
+    <h1>Mistral shipped Workflows. The real story is that model labs are no longer model labs.</h1>
+    <p class="hero-sub">Three frontier labs pivoted to runtime in twelve months. One did not. Here is what dies and what gets built.</p>
+    <div class="hero-byline">
+      <div class="byline-avatar">H</div>
+      <div class="byline-info">
+        <div class="byline-name">Han HELOIR YAN, Ph.D. ☕️</div>
+        <div class="byline-detail">Technical writer · AI infrastructure analyst</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============== ARTICLE =============== -->
+<article class="article">
+
+  <!-- ===== SECTION 1: THE WALL ===== -->
+  <div class="col-text">
+    <h2>The wall</h2>
+    <p>It is Wednesday at a French bank. Your agent prototype works on the happy path. Then someone asks what happens when the third tool call fails halfway through a twenty two step KYC review at 2am.</p>
+    <p>You go look at your LangGraph code. You see a state machine in Python. You do not see retries. You do not see checkpointing. You do not see human approval queues. You see a wall.</p>
+    <p>You spend a week prototyping on Temporal. Durable execution, deterministic replay, exactly once semantics. It works. You feel smart. Then you remember Temporal will not run your LLM calls inside a workflow because they are non deterministic. You will need to build a wrapper. A sandbox. An observability stack. Credential rotation. Two months of platform work before the agent ships.</p>
+    <p>While you are scoping the platform work, Mistral ships Workflows. Anthropic ships Managed Agents. OpenAI extends Agents SDK with Agent Builder and ChatKit. Each of them has built the Temporal shaped piece, plus the sandbox, plus the observability, plus the credentials, and they hand it to you behind a small API surface. You did not need a platform team. You needed your model vendor to become a platform.</p>
+    <p class="kicker">Three frontier labs, inside roughly the same twelve month window, shipped what is functionally the same product. It is not a coincidence and it is not a feature. It is the moment model labs stopped being model labs.</p>
+    <p>If you build agents in production, this collapses at least three vendor categories you were evaluating. If you draft platform architecture, your section on durable execution just got shorter. If you allocate capital, the orchestration layer just acquired three new incumbents who already own the model layer.</p>
+  </div>
+
+  <!-- DIAGRAM 01 -->
+  <div class="col-wide diagram-container">
+    <div class="card">
+      <div class="card-number">01 / 15</div>
+      <div class="card-title">The production wall</div>
+      <div class="card-sub">The wall is not your code. The wall is everything you did not build yet.</div>
+      <div class="card-body">
+        <div class="wall">
+          <div class="wall-col framework">
+            <h4>What frameworks ship</h4>
+            <div class="wall-item">State graph</div>
+            <div class="wall-item">Agent loop</div>
+            <div class="wall-item">Prompt templates</div>
+            <div class="wall-item">Tool definitions</div>
+          </div>
+          <div class="wall-gap">
+            <div class="wall-gap-line"></div>
+            <div class="wall-gap-label">Your<br>platform team<br>builds this</div>
+            <div class="wall-gap-line"></div>
+          </div>
+          <div class="wall-col production">
+            <h4>What production needs</h4>
+            <div class="wall-item">Durable execution</div>
+            <div class="wall-item">Retry policies</div>
+            <div class="wall-item">Checkpointing</div>
+            <div class="wall-item">Audit trail</div>
+            <div class="wall-item">Human approval queues</div>
+            <div class="wall-item">Credential rotation</div>
+            <div class="wall-item">Sandboxed execution</div>
+            <div class="wall-item">Observability</div>
+          </div>
+        </div>
+      </div>
+      <div class="callout callout-orange">Frameworks ship the easy 20%. Production needs the other 80%.</div>
+      <div class="attribution">Created by Han HELOIR YAN</div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="col-text">
+    <div class="cta-box">
+      <strong>Before we start! 🦸🏻‍♀️</strong> If this helps you ship better AI systems: 👏 Clap 50 times (yes, you can!), Medium's algorithm favors this, increasing visibility to others who then discover the article. 🔔 Follow me on <a href="https://medium.com/@han.heloir">Medium</a>, <a href="https://www.linkedin.com/in/hanheloiryan/">LinkedIn</a> and <a href="https://medium.com/@han.heloir/about">subscribe</a> to get my latest article.
+    </div>
+  </div>
+
+  <!-- ===== SECTION 2: WHAT MISTRAL SHIPPED ===== -->
+  <div class="col-text">
+    <h2>What Mistral actually shipped on April 28</h2>
+    <p class="lead-in">Workflows is not an agent feature. It is the operational backbone of everything else in Studio.</p>
+    <p>Most coverage of the April 28 launch missed this. Workflows shipped alongside four other Studio primitives: Agents, Connectors, Datasets, and Judges. The other four are what you see. Workflows is what holds them together when something goes wrong at scale.</p>
+    <p>Specifically, Workflows is durable orchestration as a managed product. You define a workflow declaratively, the platform handles state, retries, replay, observability, human approval, and exactly once semantics. Mistral exposes it through the Studio API and the Vibe CLI. Underneath, it runs on Temporal. We will get to why in the next section.</p>
+  </div>
+
+  <!-- DIAGRAM 02 -->
+  <div class="col-wide diagram-container">
+    <div class="card">
+      <div class="card-number">02 / 15</div>
+      <div class="card-title">The five Studio primitives</div>
+      <div class="card-sub">Agents, Connectors, Datasets, and Judges are what you see. Workflows is the substrate they run on.</div>
+      <div class="card-body">
+        <div class="studio-stack">
+          <div class="studio-row">
+            <div class="studio-piece"><div class="studio-piece-icon blue"></div><div class="studio-piece-name">Agents</div><div class="studio-piece-sub">model + tools</div></div>
+            <div class="studio-piece"><div class="studio-piece-icon green"></div><div class="studio-piece-name">Connectors</div><div class="studio-piece-sub">external tools</div></div>
+            <div class="studio-piece"><div class="studio-piece-icon amber"></div><div class="studio-piece-name">Datasets</div><div class="studio-piece-sub">eval data</div></div>
+            <div class="studio-piece"><div class="studio-piece-icon neutral"></div><div class="studio-piece-name">Judges</div><div class="studio-piece-sub">eval graders</div></div>
+          </div>
+          <div class="studio-connectors">
+            <div class="studio-connector-vert"></div>
+            <div class="studio-connector-vert"></div>
+            <div class="studio-connector-vert"></div>
+            <div class="studio-connector-vert"></div>
+          </div>
+          <div class="studio-base">
+            <div class="studio-base-tag">Substrate</div>
+            <div class="studio-base-name">Workflows</div>
+            <div class="studio-base-desc">durable execution, state, retries, audit, replay, observability</div>
+          </div>
+        </div>
+      </div>
+      <div class="callout callout-orange">Workflows is not a peer primitive. It is the substrate the others run on.</div>
+      <div class="attribution">Created by Han HELOIR YAN</div>
+    </div>
+  </div>
+
+  <div class="col-text">
+    <p>Mistral reports the system was already executing millions of workflow executions per day at preview launch. Treat that figure as self reported. What is verifiable is the customer list: ASML, ABANCA, CMA CGM, France Travail, La Banque Postale, Moeve. These are not API consumers paying per token. These are billion euro enterprises across semiconductors, banking, shipping, public employment services, and energy. They buy platform commitments, not credits.</p>
+    <p>The architecture matters. Workflows runs on a hybrid model: the control plane sits in Mistral's cloud, the data plane runs inside the customer's VPC. Your prompts, tool calls, and intermediate state never leave your environment. The orchestrator coordinates, but it does not see the payloads.</p>
+    <p>This is the only architecture that works under GDPR, the EU AI Act, and the sovereignty requirements regulated European enterprises are now writing into their AI procurement. No US frontier lab ships this today. That is the wedge Mistral is using to enter accounts that would otherwise default to OpenAI or Anthropic.</p>
+  </div>
+
+  <!-- DIAGRAM 03 -->
+  <div class="col-wide diagram-container">
+    <div class="card">
+      <div class="card-number">03 / 15</div>
+      <div class="card-title">Who is actually buying</div>
+      <div class="card-sub">Six named preview customers. None of them are token consumers. All of them are platform buyers.</div>
+      <div class="card-body">
+        <div class="cust-grid">
+          <div class="cust-card"><div class="cust-name">ASML</div><div class="cust-meta"><div class="cust-meta-row"><span>Sector</span><span>Semiconductor</span></div><div class="cust-meta-row"><span>HQ</span><span>Netherlands</span></div><div class="cust-meta-row"><span>Revenue</span><span>€27B</span></div></div></div>
+          <div class="cust-card"><div class="cust-name">ABANCA</div><div class="cust-meta"><div class="cust-meta-row"><span>Sector</span><span>Banking</span></div><div class="cust-meta-row"><span>HQ</span><span>Spain</span></div><div class="cust-meta-row"><span>Type</span><span>Regulated</span></div></div></div>
+          <div class="cust-card"><div class="cust-name">CMA CGM</div><div class="cust-meta"><div class="cust-meta-row"><span>Sector</span><span>Shipping</span></div><div class="cust-meta-row"><span>HQ</span><span>France</span></div><div class="cust-meta-row"><span>Revenue</span><span>€56B</span></div></div></div>
+          <div class="cust-card"><div class="cust-name">France Travail</div><div class="cust-meta"><div class="cust-meta-row"><span>Sector</span><span>Public sector</span></div><div class="cust-meta-row"><span>HQ</span><span>France</span></div><div class="cust-meta-row"><span>Type</span><span>Employment svc</span></div></div></div>
+          <div class="cust-card"><div class="cust-name">La Banque Postale</div><div class="cust-meta"><div class="cust-meta-row"><span>Sector</span><span>Banking</span></div><div class="cust-meta-row"><span>HQ</span><span>France</span></div><div class="cust-meta-row"><span>Type</span><span>Regulated</span></div></div></div>
+          <div class="cust-card"><div class="cust-name">Moeve</div><div class="cust-meta"><div class="cust-meta-row"><span>Sector</span><span>Energy</span></div><div class="cust-meta-row"><span>HQ</span><span>Spain</span></div><div class="cust-meta-row"><span>Type</span><span>Regulated</span></div></div></div>
+        </div>
+        <div class="cust-summary">
+          <div class="cust-summary-row"><strong>Regulated:</strong> 5 of 6 sit under sector specific compliance (banking, public, energy, semiconductor export).</div>
+          <div class="cust-summary-row"><strong>European:</strong> 6 of 6 are EU based. GDPR plus AI Act exposure.</div>
+          <div class="cust-summary-row"><strong>Revenue:</strong> all measured in billions. Procurement, not credit card.</div>
+        </div>
+      </div>
+      <div class="attribution">Created by Han HELOIR YAN</div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 3: THE TEMPORAL BET ===== -->
+  <div class="col-text">
+    <h2>The Temporal bet</h2>
+    <p class="lead-in">OpenAI built their orchestrator from scratch. Anthropic built theirs from scratch. Mistral made the more interesting bet.</p>
+    <p>Mistral did not build Workflows. Mistral built an LLM specific layer on top of Temporal, the durable execution engine that runs Netflix, Stripe, Salesforce, and roughly half the financial system's back office. The choice is not lazy. It is the most opinionated bet of the three labs.</p>
+    <p>Temporal's core primitive is the workflow as code. You write what looks like ordinary Python or Go, the engine guarantees that every step either completes, retries, or replays from the last known good state. Crash the worker mid execution, the workflow continues from where it left off when a new worker comes online. This is durable execution, and it is the property every regulated enterprise needs and almost no LangGraph deployment has.</p>
+  </div>
+
+  <!-- DIAGRAM 04 -->
+  <div class="col-wide diagram-container">
+    <div class="card">
+      <div class="card-number">04 / 15</div>
+      <div class="card-title">Temporal in one frame</div>
+      <div class="card-sub">Five primitives. The workflow is deterministic. Activities are where side effects live. Event history is what makes the system resumable.</div>
+      <div class="card-body">
+        <div class="temp-flow">
+          <div class="temp-row">
+            <div class="temp-node blue"><div class="temp-node-name">Workflow Definition</div><div class="temp-node-tag">deterministic code</div></div>
+            <span class="temp-arrow">→</span>
+            <div class="temp-node gray"><div class="temp-node-name">Task Queue</div><div class="temp-node-tag">pending steps</div></div>
+            <span class="temp-arrow">→</span>
+            <div class="temp-node gray"><div class="temp-node-name">Worker</div><div class="temp-node-tag">runs steps</div></div>
+          </div>
+          <div class="temp-row">
+            <div class="temp-node orange"><div class="temp-node-name">Activities</div><div class="temp-node-tag">LLM, DB, HTTP, IO</div></div>
+          </div>
+          <div class="temp-row">
+            <div class="temp-node green" style="min-width: 280px;"><div class="temp-node-name">Event History</div><div class="temp-node-tag">append only log of every outcome</div></div>
+          </div>
+          <div class="temp-crash">Worker dies mid run. A new worker reads event history,<br>skips completed activities, resumes at the next pending step.</div>
+        </div>
+      </div>
+      <div class="callout callout-blue">Determinism is the constraint. Replay is the payoff.</div>
+      <div class="attribution">Created by Han HELOIR YAN</div>
+    </div>
+  </div>
+
+  <div class="col-text">
+    <p>The trade is real. Temporal enforces determinism inside workflow definitions. Side effects (network calls, LLM calls, anything non deterministic) must be wrapped in activities that the engine logs to event history. You cannot just call an LLM inside a workflow. You define the call as an activity, the activity logs its result, and on replay the workflow reads the logged result instead of calling the LLM again. This means your code looks slightly weirder than it would in LangGraph. It also means your agent does not double charge you when a worker dies mid run.</p>
+    <p>What Mistral added on top is where the work is. Temporal does not natively handle streaming LLM payloads (token by token responses). It does not handle large payload sizes well (hundred kilobyte tool outputs). It does not have multi tenant isolation by default, and its observability is workflow centric, not LLM centric. Mistral built each of these as Workflows specific extensions, kept the Temporal API surface for engineers who already know it, and shipped the result as a managed service.</p>
+  </div>
+
+  <!-- DIAGRAM 05 -->
+  <div class="col-wide diagram-container">
+    <div class="card">
+      <div class="card-number">05 / 15</div>
+      <div class="card-title">What Mistral built on top of Temporal</div>
+      <div class="card-sub">Temporal is workflow centric. Mistral made it LLM centric. Five additions.</div>
+      <div class="card-body">
+        <div class="added-grid">
+          <div class="added-piece"><div class="added-piece-name">Streaming payloads</div><div class="added-piece-desc">Token by token LLM responses delivered through activities without breaking determinism.</div></div>
+          <div class="added-core"><div class="added-core-tag">Engine</div><div class="added-core-name">Temporal Core</div></div>
+          <div class="added-piece"><div class="added-piece-name">Large payloads</div><div class="added-piece-desc">Hundred kilobyte tool outputs handled without bloating event history.</div></div>
+          <div class="added-piece"><div class="added-piece-name">Multi tenant isolation</div><div class="added-piece-desc">SaaS deployments with per customer namespaces and quotas.</div></div>
+          <div class="added-piece"><div class="added-piece-name">OpenTelemetry</div><div class="added-piece-desc">Traces shaped around LLM calls, not just workflow spans.</div></div>
+          <div class="added-piece"><div class="added-piece-name">LLM retry policies</div><div class="added-piece-desc">Backoff tuned for rate limits, timeouts, and partial completions.</div></div>
+        </div>
+      </div>
+      <div class="callout callout-orange">Same Temporal API surface. New LLM specific behaviors underneath.</div>
+      <div class="attribution">Created by Han HELOIR YAN</div>
+    </div>
+  </div>
+
+  <div class="col-text">
+    <p>Whether this is a long term asset or a long term constraint depends on whether the thing you call agent five years from now still looks like a workflow. If yes, Mistral has the head start. If no, the labs that built from scratch can pivot faster.</p>
+  </div>
+
+  <!-- ===== SECTION 4: KYC PROGRAM ===== -->
+  <div class="col-text">
+    <h2>The shape of a Workflows program</h2>
+    <p class="lead-in">For all the architectural argument about durable execution, the code you write looks almost boring. That is the point.</p>
+    <p>The KYC bank from the opening is not a hypothetical. Workflows ships exactly the shape of program you would write if you sat down to express a regulated multi step agent task as code. Roughly fifty lines:</p>
+  </div>
+
+  <div class="col-text">
+    <div class="code-block">
+<pre><span class="kw">from</span> mistralai.workflows <span class="kw">import</span> workflow, activity, Workflow
+<span class="kw">from</span> mistralai <span class="kw">import</span> Mistral
+
+<span class="dec">@activity</span>
+<span class="kw">async def</span> <span class="fn">extract_identity</span>(documents: <span class="cls">list</span>[<span class="cls">bytes</span>]) -> <span class="cls">dict</span>:
+    client = <span class="cls">Mistral</span>()
+    response = <span class="kw">await</span> client.agents.complete(
+        agent_id=<span class="str">"kyc-extractor"</span>,
+        inputs={<span class="str">"documents"</span>: documents},
+    )
+    <span class="kw">return</span> response.parsed
+
+<span class="dec">@activity(retry_policy={<span class="str">"max_attempts"</span>: 5, <span class="str">"backoff"</span>: <span class="str">"exponential"</span>})</span>
+<span class="kw">async def</span> <span class="fn">check_sanctions</span>(name: <span class="cls">str</span>, dob: <span class="cls">str</span>) -> <span class="cls">dict</span>:
+    <span class="kw">return</span> <span class="kw">await</span> sanctions_api.lookup(name=name, dob=dob)
+
+<span class="dec">@activity</span>
+<span class="kw">async def</span> <span class="fn">score_risk</span>(profile: <span class="cls">dict</span>) -> <span class="cls">float</span>:
+    client = <span class="cls">Mistral</span>()
+    response = <span class="kw">await</span> client.agents.complete(
+        agent_id=<span class="str">"risk-scorer"</span>,
+        inputs=profile,
+    )
+    <span class="kw">return</span> response.parsed[<span class="str">"risk_score"</span>]
+
+<span class="dec">@activity</span>
+<span class="kw">async def</span> <span class="fn">create_account</span>(customer_id: <span class="cls">str</span>, profile: <span class="cls">dict</span>) -> <span class="cls">str</span>:
+    <span class="kw">return</span> <span class="kw">await</span> core_banking.create(customer_id, profile)
+
+<span class="dec">@workflow</span>
+<span class="kw">class</span> <span class="cls">KYCReview</span>(<span class="cls">Workflow</span>):
+    <span class="kw">async def</span> <span class="fn">run</span>(self, customer_id: <span class="cls">str</span>, documents: <span class="cls">list</span>[<span class="cls">bytes</span>]):
+        identity = <span class="kw">await</span> self.execute(extract_identity, documents)
+        sanctions = <span class="kw">await</span> self.execute(
+            check_sanctions, identity[<span class="str">"name"</span>], identity[<span class="str">"dob"</span>]
+        )
+
+        <span class="kw">if</span> sanctions[<span class="str">"match"</span>]:
+            <span class="kw">return</span> {<span class="str">"status"</span>: <span class="str">"rejected"</span>, <span class="str">"reason"</span>: <span class="str">"sanctions_match"</span>}
+
+        risk_score = <span class="kw">await</span> self.execute(
+            score_risk, {<span class="str">"identity"</span>: identity, <span class="str">"sanctions"</span>: sanctions}
+        )
+
+        <span class="kw">if</span> risk_score > <span class="str">0.7</span>:
+            decision = <span class="kw">await</span> self.wait_for_signal(
+                <span class="str">"compliance_review"</span>, timeout=<span class="str">"7d"</span>
+            )
+            <span class="kw">if</span> decision[<span class="str">"outcome"</span>] != <span class="str">"approved"</span>:
+                <span class="kw">return</span> {<span class="str">"status"</span>: <span class="str">"rejected"</span>, <span class="str">"reason"</span>: decision[<span class="str">"notes"</span>]}
+
+        account_id = <span class="kw">await</span> self.execute(
+            create_account, customer_id, identity
+        )
+        <span class="kw">return</span> {<span class="str">"status"</span>: <span class="str">"approved"</span>, <span class="str">"account_id"</span>: account_id}</pre>
+    </div>
+  </div>
+
+  <div class="col-text">
+    <p>Walk what is happening underneath each line.</p>
+  </div>
+
+  <!-- DIAGRAM 06 -->
+  <div class="col-wide diagram-container">
+    <div class="card">
+      <div class="card-number">06 / 15</div>
+      <div class="card-title">The KYC workflow, with and without a crash</div>
+      <div class="card-sub">Worker dies between sanctions and risk score. New worker reads history, skips completed steps, resumes at the next pending one. The recovery is automatic.</div>
+      <div class="card-body">
+        <div class="kyc-track">
+          <div class="kyc-track-label workflow">Workflow steps</div>
+          <div class="kyc-steps">
+            <div class="kyc-step">Extract<br>identity</div>
+            <div class="kyc-step">Check<br>sanctions</div>
+            <div class="kyc-step crash">Worker<br>crash</div>
+            <div class="kyc-step">Score<br>risk</div>
+            <div class="kyc-step">Wait for<br>signal</div>
+            <div class="kyc-step">Create<br>account</div>
+          </div>
+        </div>
+        <div class="kyc-track">
+          <div class="kyc-track-label history">Event history (append only)</div>
+          <div class="kyc-steps">
+            <div class="kyc-step hist">extract<br>complete</div>
+            <div class="kyc-step hist">sanctions<br>complete</div>
+            <div class="kyc-step hist-skip">(new worker<br>reads here)</div>
+            <div class="kyc-step hist">score<br>complete</div>
+            <div class="kyc-step hist">signal<br>received</div>
+            <div class="kyc-step hist">account<br>created</div>
+          </div>
+        </div>
+      </div>
+      <div class="callout callout-green">This is the part you do not write.</div>
+      <div class="attribution">Created by Han HELOIR YAN</div>
+    </div>
+  </div>
+
+  <div class="col-text">
+    <p><strong>Durability.</strong> The worker running this dies between <code>extract_identity</code> and <code>check_sanctions</code>. A new worker spins up, reads the event history, sees that <code>extract_identity</code> already returned a result, skips it, runs <code>check_sanctions</code> next. You do not pay for the LLM call twice. You did not write the recovery logic. Workflows did.</p>
+    <p><strong>Retries.</strong> The sanctions API is flaky. <code>check_sanctions</code> carries a retry policy: five attempts, exponential backoff. No try except in the workflow code. No retry queue you maintain. The platform reads the policy and applies it.</p>
+    <p><strong>Human in the loop.</strong> When the risk score crosses 0.7, the workflow calls <code>wait_for_signal("compliance_review", timeout="7d")</code> and pauses. It does not occupy a worker. It does not consume memory beyond the serialized state on disk. The compliance officer reviews the case in Studio (or in a custom UI you build on top), clicks approve or reject, the platform sends the signal, the workflow resumes. Median wait might be three hours, p99 might be three days. The code does not care.</p>
+    <p><strong>Audit.</strong> Every activity result is logged with a timestamp. A regulator asking what happened to customer 84319 on March 14 gets a deterministic answer from event history, not a guess from log scraping.</p>
+    <p><strong>Replay.</strong> A bug in <code>score_risk</code> surfaces six months later. You fix it, replay the workflow against the original event history, the corrected code produces the right result without re running any LLM call. This is forensic debugging that frameworks do not ship.</p>
+    <p>In LangGraph, every one of these properties is eight weeks of platform work. Retries you write. Event history you build (on what database, with what retention, against what schema). Human signals you wire through a queue. Audit you bolt on. Replay you do not get at all, because LangGraph state is not journaled. In Workflows, the same agent is roughly fifty lines and ships on Tuesday.</p>
+    <p class="kicker">That is the shape of every regulated agent workload in production for the next decade. Frameworks ship the workflow class. The labs ship everything else.</p>
+  </div>
+
+  <!-- ===== SECTION 5: THE PINCER ===== -->
+  <div class="col-text">
+    <h2>The pincer</h2>
+    <p class="lead-in">Agent frameworks are not dying because they are bad. They are dying because the abstraction they sold is now ambient.</p>
+    <p>LangGraph, CrewAI, AutoGen, Pydantic AI, and the rest shipped the easy 20% of the agent runtime problem. Define a state graph. Define agent personas. Define handoffs. Define tool schemas. The developer experience is excellent, the time to first prototype is measured in hours, and the open source license is permissive.</p>
+    <p>The hard 80% is everything that comes after the demo. Durable execution that survives worker crashes. Audit trails that satisfy a regulator. Human approval queues that block a workflow until someone clicks. Credential rotation that does not require redeploying the agent. Multi tenant isolation between customers in a SaaS deployment. Observability that lets you ask what did this agent do for user X last Tuesday. Frameworks do not ship any of this. They expect you to bolt it on.</p>
+  </div>
+
+  <!-- DIAGRAM 07 -->
+  <div class="col-wide diagram-container">
+    <div class="card">
+      <div class="card-number">07 / 15</div>
+      <div class="card-title">The pincer on agent frameworks</div>
+      <div class="card-sub">From above: managed runtimes. From below: customer durability demands. Frameworks lose the middle.</div>
+      <div class="card-body">
+        <div class="pincer-pressure">
+          <div class="pincer-pressure-label">Pressure from above</div>
+          <div class="pincer-pressure-items">
+            <span class="tag tag-orange">Mistral Workflows</span>
+            <span class="tag tag-orange">Anthropic Managed Agents</span>
+            <span class="tag tag-orange">OpenAI Agent Builder</span>
+          </div>
+        </div>
+        <div class="pincer-arrow">▼ ▼ ▼</div>
+        <div class="pincer-frameworks">
+          <div class="pincer-frameworks-label">Frameworks (the middle)</div>
+          <div class="pincer-frameworks-items">
+            <span class="tag tag-neutral">LangGraph</span>
+            <span class="tag tag-neutral">CrewAI</span>
+            <span class="tag tag-neutral">AutoGen</span>
+            <span class="tag tag-neutral">Pydantic AI</span>
+          </div>
+        </div>
+        <div class="pincer-arrow bottom">▲ ▲ ▲</div>
+        <div class="pincer-bottom">
+          <div class="pincer-pressure-label">Pressure from below</div>
+          <div class="pincer-pressure-items">
+            <span class="tag tag-blue">Durability</span>
+            <span class="tag tag-blue">Audit trail</span>
+            <span class="tag tag-blue">Human approval</span>
+            <span class="tag tag-blue">Credential rotation</span>
+            <span class="tag tag-blue">Multi tenancy</span>
+          </div>
+        </div>
+      </div>
+      <div class="callout callout-neutral">Frameworks did not get worse. The market moved past them.</div>
+      <div class="attribution">Created by Han HELOIR YAN</div>
+    </div>
+  </div>
+
+  <div class="col-text">
+    <p>For two years, "bolt it on" was a viable answer because no one was selling the bolt on. Today, three frontier labs are. Workflows, Managed Agents, and Agent Builder ship the hard 80% as a managed service. Not as a feature. As the operational substrate. The frameworks now sit on top of the substrate, not next to it.</p>
+    <p>The honest counter: frameworks still win three things. Multi LLM portability (Workflows does not run Claude, Managed Agents does not run Mistral). Self hosted deployments where regulation prevents managed services entirely. And prototyping speed for greenfield projects where you want to compare three architectures before committing to any vendor's runtime. None of these are small. They define a real long term niche for frameworks. They just are not the same niche frameworks were sold as.</p>
+  </div>
+
+  <!-- DIAGRAM 08 -->
+  <div class="col-wide diagram-container">
+    <div class="card">
+      <div class="card-number">08 / 15</div>
+      <div class="card-title">Who owns which layer now</div>
+      <div class="card-sub">Six layers used to belong to whoever was building the agent. Today the labs own them by default.</div>
+      <div class="card-body">
+        <div class="stack-layers">
+          <div class="stack-layer app"><div class="stack-layer-name">Application</div><div class="stack-layer-who"><span>Your code</span><span>customer</span></div></div>
+          <div class="stack-layer framework"><div class="stack-layer-name">Framework</div><div class="stack-layer-who"><span>LangGraph, CrewAI, AutoGen</span><span>wiring</span></div></div>
+          <div class="stack-layer lab"><div class="stack-layer-name">Identity</div><div class="stack-layer-who"><span>Credential vault, scoped permissions</span><span>lab owns</span></div></div>
+          <div class="stack-layer lab"><div class="stack-layer-name">Observability</div><div class="stack-layer-who"><span>Traces, judges, replays</span><span>lab owns</span></div></div>
+          <div class="stack-layer lab"><div class="stack-layer-name">State</div><div class="stack-layer-who"><span>Event history, memory stores</span><span>lab owns</span></div></div>
+          <div class="stack-layer lab"><div class="stack-layer-name">Durable execution</div><div class="stack-layer-who"><span>Retries, checkpointing, replay</span><span>lab owns</span></div></div>
+          <div class="stack-layer lab"><div class="stack-layer-name">Sandbox</div><div class="stack-layer-who"><span>Isolated tool and code execution</span><span>lab owns</span></div></div>
+          <div class="stack-layer lab"><div class="stack-layer-name">Model API</div><div class="stack-layer-who"><span>Inference</span><span>lab owns</span></div></div>
+        </div>
+      </div>
+      <div class="callout callout-orange">Framework is now one layer in a stack the labs own. It used to be the stack.</div>
+      <div class="attribution">Created by Han HELOIR YAN</div>
+    </div>
+  </div>
+
+  <div class="col-text">
+    <p>The new equilibrium looks like this. Framework as IDE on top of lab runtime, the way React sits on top of browser APIs. The framework is where you write the agent. The runtime is where the agent lives. The companies that confuse those two layers will lose budget to companies that buy both.</p>
+  </div>
+
+  <!-- ===== SECTION 6: CATEGORY MOVE ===== -->
+  <div class="col-text">
+    <h2>This is a category move, not a Mistral move</h2>
+    <p class="lead-in">If you read only one announcement, this looks like Mistral's launch. Read three and you are watching a category form. Read four and you see who got left behind.</p>
+    <p>April 9, 2026. Anthropic launches Managed Agents in public beta on the Claude Platform. The announcement copy explicitly calls it an agent harness tuned for performance with production infrastructure. Sandboxed code execution. Checkpointing. Credential vaults. Scoped permissions. End to end tracing. Memory stores. Session API. Same product as Workflows in everything except the specific durability backend.</p>
+    <p>Throughout 2025, OpenAI rolled out the same stack in pieces. The Responses API replaced Chat Completions and Assistants. The Agents SDK shipped open source for managed orchestration with handoffs, guardrails, and tracing. Agent Builder shipped as a hosted visual editor. ChatKit shipped as the deployment surface. Sandbox Agents shipped as the isolated execution environment. By the time the SDK reached its first stable release, OpenAI was operating the same five primitive stack Mistral now ships in Studio: agent loop, durable execution, sandbox, observability, identity.</p>
+  </div>
+
+  <!-- DIAGRAM 09 -->
+  <div class="col-wide diagram-container">
+    <div class="card">
+      <div class="card-number">09 / 15</div>
+      <div class="card-title">Same stack, three brands, one absence</div>
+      <div class="card-sub">Five primitives. Three labs ship every row. Cohere ships the model and the deployment license, then stops.</div>
+      <div class="card-body">
+        <div class="vendor-scroll">
+          <div class="vendor-table">
+            <div class="vendor-cell vendor-header">Primitive</div>
+            <div class="vendor-cell vendor-header">Mistral</div>
+            <div class="vendor-cell vendor-header">Anthropic</div>
+            <div class="vendor-cell vendor-header">OpenAI</div>
+            <div class="vendor-cell vendor-header cohere-col">Cohere</div>
+
+            <div class="vendor-cell vendor-row-label">Orchestrator</div>
+            <div class="vendor-cell"><div class="vendor-primitive">Workflows</div><div class="vendor-primitive-sub">Temporal based</div></div>
+            <div class="vendor-cell"><div class="vendor-primitive">Managed Agents</div><div class="vendor-primitive-sub">Sessions API</div></div>
+            <div class="vendor-cell"><div class="vendor-primitive">Agents SDK</div><div class="vendor-primitive-sub">Runner loop</div></div>
+            <div class="vendor-cell cohere-col"><span class="absent-mark">not shipped</span></div>
+
+            <div class="vendor-cell vendor-row-label">Sandbox</div>
+            <div class="vendor-cell"><div class="vendor-primitive">Data plane in VPC</div><div class="vendor-primitive-sub">hybrid</div></div>
+            <div class="vendor-cell"><div class="vendor-primitive">Code execution</div><div class="vendor-primitive-sub">containerized</div></div>
+            <div class="vendor-cell"><div class="vendor-primitive">Sandbox Agents</div><div class="vendor-primitive-sub">hosted</div></div>
+            <div class="vendor-cell cohere-col"><span class="absent-mark">not shipped</span></div>
+
+            <div class="vendor-cell vendor-row-label">State</div>
+            <div class="vendor-cell"><div class="vendor-primitive">Event history</div><div class="vendor-primitive-sub">durable</div></div>
+            <div class="vendor-cell"><div class="vendor-primitive">Memory stores</div><div class="vendor-primitive-sub">+ checkpointing</div></div>
+            <div class="vendor-cell"><div class="vendor-primitive">Conversations API</div><div class="vendor-primitive-sub">threaded state</div></div>
+            <div class="vendor-cell cohere-col"><span class="absent-mark">not shipped</span></div>
+
+            <div class="vendor-cell vendor-row-label">Observability</div>
+            <div class="vendor-cell"><div class="vendor-primitive">Studio Explorer</div><div class="vendor-primitive-sub">OpenTelemetry</div></div>
+            <div class="vendor-cell"><div class="vendor-primitive">End to end tracing</div><div class="vendor-primitive-sub">native</div></div>
+            <div class="vendor-cell"><div class="vendor-primitive">Tracing</div><div class="vendor-primitive-sub">via SDK</div></div>
+            <div class="vendor-cell cohere-col"><span class="absent-mark">not shipped</span></div>
+
+            <div class="vendor-cell vendor-row-label">Identity</div>
+            <div class="vendor-cell"><div class="vendor-primitive">Vibe credentials</div><div class="vendor-primitive-sub">scoped</div></div>
+            <div class="vendor-cell"><div class="vendor-primitive">Credential vaults</div><div class="vendor-primitive-sub">scoped perms</div></div>
+            <div class="vendor-cell"><div class="vendor-primitive">Guardrails + scopes</div><div class="vendor-primitive-sub">parallel checks</div></div>
+            <div class="vendor-cell cohere-col"><div class="vendor-primitive">Per node license</div><div class="vendor-primitive-sub">deployment based</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="callout callout-neutral">Three labs moved up the stack. One did not. Twelve months.</div>
+      <div class="attribution">Created by Han HELOIR YAN</div>
+    </div>
+  </div>
+
+  <div class="col-text">
+    <p>The vocabulary tells you everything. Anthropic calls it harness. Mistral calls it Workflow. OpenAI calls the loop Runner and the unit Agent. Three different words for one primitive. When three competing labs converge on the same primitive in the same twelve months, you are not watching three product decisions. You are watching a category form.</p>
+  </div>
+
+  <!-- DIAGRAM 10 -->
+  <div class="col-wide diagram-container">
+    <div class="card">
+      <div class="card-number">10 / 15</div>
+      <div class="card-title">One primitive, three brand names</div>
+      <div class="card-sub">When competing labs converge on the same primitive, you are not watching three product decisions. You are watching a category form.</div>
+      <div class="card-body">
+        <div class="vocab-bubbles">
+          <div class="vocab-bubble anthropic"><div class="vocab-lab">Anthropic</div><div class="vocab-word">Harness</div></div>
+          <div class="vocab-bubble mistral"><div class="vocab-lab">Mistral</div><div class="vocab-word">Workflow</div></div>
+          <div class="vocab-bubble openai"><div class="vocab-lab">OpenAI</div><div class="vocab-word">Runner + Agent</div></div>
+        </div>
+        <div class="vocab-arrows">▼ &nbsp;&nbsp; ▼ &nbsp;&nbsp; ▼</div>
+        <div class="vocab-target"><div class="vocab-target-tag">The same thing</div><div class="vocab-target-name">Managed agent loop with durable execution</div></div>
+      </div>
+      <div class="attribution">Created by Han HELOIR YAN</div>
+    </div>
+  </div>
+
+  <div class="col-text">
+    <p>Two pressures forced this. The technical pressure: anyone who has tried to put an agent into production has discovered that agent is not really a model behavior, it is a runtime behavior. The model contributes maybe twenty percent of what makes an agent work in production. The other eighty percent is state management, sandboxing, retries, audit, credentials, observability, and orchestration. Selling a model without that runtime is selling a steering wheel without a car.</p>
+    <p>The business pressure: token margins are compressing. Mistral Small 4 prices at 5 to 7x below comparable proprietary models. GPT family pricing has dropped substantially in the last eighteen months. Anthropic's per token margin has tightened similarly. If you are a frontier lab and your tokens are commoditizing, you have two options. Move up the stack into the runtime, or watch your margin go to zero. All three labs picked the same option.</p>
+    <p><strong>One frontier lab stayed in the old model.</strong> Cohere still sells deployment nodes, still prices per GPU rather than per workflow run, still positions itself as model and licensing rather than runtime. The bet there is that sovereign on prem AI is enough of a defensible market without going up the stack. The next two years test that bet. If managed runtimes keep winning the European sovereign accounts Cohere would otherwise serve (Workflows is doing exactly this), per node pricing becomes a fossil.</p>
+  </div>
+
+  <!-- ===== SECTION 7: ECONOMICS ===== -->
+  <div class="col-text">
+    <h2>Why now (the economics)</h2>
+    <p class="lead-in">Token revenue looks like the AI business. It is the loss leader for the AI business.</p>
+    <p>Frontier model pricing dropped substantially in the last eighteen months. Mistral Small 4 ships at a price point that would have been impossible to predict in early 2024. GPT model pricing has compressed across the family. Anthropic's per token gross margin has tightened under competitive pressure. The trajectory is clear: tokens trend toward commodity infrastructure, the way bandwidth and storage did before them. Selling commodity infrastructure is a 10% gross margin business eventually.</p>
+  </div>
+
+  <!-- DIAGRAM 11 -->
+  <div class="col-wide diagram-container">
+    <div class="card">
+      <div class="card-number">11 / 15</div>
+      <div class="card-title">Why the labs moved up the stack</div>
+      <div class="card-sub">Token margin compresses. Runtime margin expands. The crossing point is roughly where the category formed.</div>
+      <div class="card-body">
+        <div class="chart-frame">
+          <div class="chart-legend">
+            <span><span class="legend-dot orange"></span>Runtime gross margin</span>
+            <span><span class="legend-dot blue"></span>Token gross margin</span>
+          </div>
+          <svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto; display: block;">
+            <defs>
+              <linearGradient id="orangeFade" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stop-color="#d97757" stop-opacity="0.25"/>
+                <stop offset="100%" stop-color="#d97757" stop-opacity="0"/>
+              </linearGradient>
+              <linearGradient id="blueFade" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stop-color="#6a9bcc" stop-opacity="0.2"/>
+                <stop offset="100%" stop-color="#6a9bcc" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <line x1="60" y1="40" x2="660" y2="40" stroke="#e8e6dc" stroke-width="1"/>
+            <line x1="60" y1="100" x2="660" y2="100" stroke="#e8e6dc" stroke-width="1"/>
+            <line x1="60" y1="160" x2="660" y2="160" stroke="#e8e6dc" stroke-width="1"/>
+            <line x1="60" y1="220" x2="660" y2="220" stroke="#e8e6dc" stroke-width="1"/>
+            <line x1="60" y1="260" x2="660" y2="260" stroke="#b0aea5" stroke-width="1.5"/>
+            <text x="50" y="46" text-anchor="end" font-family="IBM Plex Mono" font-size="11" fill="#8a8880">80%</text>
+            <text x="50" y="106" text-anchor="end" font-family="IBM Plex Mono" font-size="11" fill="#8a8880">60%</text>
+            <text x="50" y="166" text-anchor="end" font-family="IBM Plex Mono" font-size="11" fill="#8a8880">40%</text>
+            <text x="50" y="226" text-anchor="end" font-family="IBM Plex Mono" font-size="11" fill="#8a8880">20%</text>
+            <text x="50" y="264" text-anchor="end" font-family="IBM Plex Mono" font-size="11" fill="#8a8880">0%</text>
+            <text x="100" y="282" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#8a8880">2023</text>
+            <text x="240" y="282" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#8a8880">2024</text>
+            <text x="380" y="282" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#8a8880">2025</text>
+            <text x="520" y="282" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#8a8880">2026</text>
+            <text x="640" y="282" text-anchor="middle" font-family="IBM Plex Mono" font-size="11" fill="#8a8880">2027</text>
+            <path d="M 100 60 Q 240 80, 380 140 T 640 250" stroke="#6a9bcc" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M 100 60 Q 240 80, 380 140 T 640 250 L 640 260 L 100 260 Z" fill="url(#blueFade)"/>
+            <path d="M 240 250 Q 380 200, 520 130 T 640 80" stroke="#d97757" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M 240 250 Q 380 200, 520 130 T 640 80 L 640 260 L 240 260 Z" fill="url(#orangeFade)"/>
+            <circle cx="430" cy="155" r="5" fill="#141413"/>
+            <line x1="430" y1="155" x2="430" y2="40" stroke="#141413" stroke-width="1" stroke-dasharray="3 3"/>
+            <text x="438" y="38" font-family="IBM Plex Mono" font-size="12" font-weight="500" fill="#141413">Category forms here</text>
+            <text x="630" y="248" font-family="IBM Plex Sans" font-size="13" font-weight="600" fill="#6a9bcc" text-anchor="end">tokens</text>
+            <text x="630" y="82" font-family="IBM Plex Sans" font-size="13" font-weight="600" fill="#d97757" text-anchor="end">runtime</text>
+          </svg>
+        </div>
+      </div>
+      <div class="callout callout-orange">Curve is directional, not measured. The shape is the argument.</div>
+      <div class="attribution">Created by Han HELOIR YAN</div>
+    </div>
+  </div>
+
+  <div class="col-text">
+    <p>Runtime is a different business entirely. A Workflows contract at a regulated bank is multi year, six figure annual recurring revenue, with switching costs measured in months of platform engineering. A Managed Agents deployment at a Stripe or a Ramp is the same shape. Tokens are switchable in an hour. Runtime contracts last three to five years and grow inside the account because every new agent the customer ships rides on the same substrate.</p>
+    <p>The asymmetry is brutal. A token customer might generate hundreds to maybe ten thousand dollars of annual revenue through the API. A regulated enterprise on a managed runtime contract generates hundreds of thousands to single digit millions from the same workload, at higher gross margin, multi year duration, and lower marginal acquisition cost because the existing token relationship is what produced the deal in the first place. If you are a frontier lab CFO, you do not run the math twice. You move up the stack.</p>
+  </div>
+
+  <!-- DIAGRAM 12 -->
+  <div class="col-wide diagram-container">
+    <div class="card">
+      <div class="card-number">12 / 15</div>
+      <div class="card-title">Where the revenue comes from now</div>
+      <div class="card-sub">Same labs, two years apart. The shift from token consumers to platform contracts is the business reason for everything else in this article.</div>
+      <div class="card-body">
+        <div class="pies">
+          <div class="pie-card">
+            <div class="pie-year">2024</div>
+            <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" style="width: 140px; height: 140px;">
+              <circle cx="80" cy="80" r="68" fill="#6a9bcc"/>
+              <path d="M 80 80 L 80 12 A 68 68 0 0 1 144.69 102.91 Z" fill="#d97757"/>
+              <path d="M 80 80 L 144.69 102.91 A 68 68 0 0 1 137.45 117.84 Z" fill="#141413"/>
+            </svg>
+            <div class="pie-legend">
+              <div class="pie-legend-row"><span class="label"><span class="swatch" style="background:#6a9bcc;"></span>Individual API users</span><span>80%</span></div>
+              <div class="pie-legend-row"><span class="label"><span class="swatch" style="background:#d97757;"></span>Startups</span><span>15%</span></div>
+              <div class="pie-legend-row"><span class="label"><span class="swatch" style="background:#141413;"></span>Enterprise platform</span><span>5%</span></div>
+            </div>
+          </div>
+          <div class="pie-card">
+            <div class="pie-year">2026</div>
+            <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" style="width: 140px; height: 140px;">
+              <circle cx="80" cy="80" r="68" fill="#6a9bcc"/>
+              <path d="M 80 80 L 80 12 A 68 68 0 0 1 144.69 57.09 Z" fill="#d97757"/>
+              <path d="M 80 80 L 144.69 57.09 A 68 68 0 0 1 64.48 146.42 Z" fill="#141413"/>
+            </svg>
+            <div class="pie-legend">
+              <div class="pie-legend-row"><span class="label"><span class="swatch" style="background:#6a9bcc;"></span>Individual API users</span><span>30%</span></div>
+              <div class="pie-legend-row"><span class="label"><span class="swatch" style="background:#d97757;"></span>Startups</span><span>25%</span></div>
+              <div class="pie-legend-row"><span class="label"><span class="swatch" style="background:#141413;"></span>Enterprise platform</span><span>45%</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="callout callout-neutral">Splits are directional. The point is the shape, not the decimals.</div>
+      <div class="attribution">Created by Han HELOIR YAN</div>
+    </div>
+  </div>
+
+  <div class="col-text">
+    <p>This is what the customer lists tell you. ASML and La Banque Postale do not buy tokens. They buy platforms. Stripe putting 1,370 engineers on Claude Code is not an API contract. It is a platform deployment with internal integration, security review, and billing terms negotiated at the CIO level. The model gets the press release. The runtime gets the procurement signature.</p>
+  </div>
+
+  <!-- ===== SECTION 8: WHAT CHANGES ===== -->
+  <div class="col-text">
+    <h2>What changes for builders, architects, capital allocators</h2>
+    <p class="lead-in">Three audiences, three concrete shifts. None of them are next quarter problems.</p>
+    <p><strong>If you build agents in production</strong>, the first question on every new project changes. It used to be which framework do I use. It is now which lab am I anchoring to. Frameworks are how you write the agent. The lab's runtime is where the agent lives. Pick the lab first, the framework second. Concrete signal: if your platform team estimates more than three weeks of engineering to ship retries, audit, and human approval, you are reinventing a managed service that already exists. Buy it. Use that team for differentiated work.</p>
+    <p><strong>If you architect platforms</strong>, framework choice is no longer a productivity question. It is a sovereignty question. Workflows runs Mistral. Managed Agents runs Claude. Agent Builder runs OpenAI. Picking one means committing your durable execution layer to one model family for the contract duration. The hybrid pattern becomes standard: managed runtime for the primary model family, framework abstraction for the long tail of fallback and specialized models. Plan for both. Documents that recommend a single runtime will look naive in eighteen months.</p>
+  </div>
+
+  <!-- DIAGRAM 13 -->
+  <div class="col-wide diagram-container">
+    <div class="card">
+      <div class="card-number">13 / 15</div>
+      <div class="card-title">Three audiences, three different questions</div>
+      <div class="card-sub">The question that started every new project changed. Different question for builders, for architects, for capital allocators.</div>
+      <div class="card-body">
+        <div class="shift-grid">
+          <div class="shift-col builder">
+            <div class="shift-persona">Builder</div>
+            <div class="shift-pair"><div class="shift-when">Was</div><div class="shift-q was">Which framework do I use?</div></div>
+            <div class="shift-pair"><div class="shift-when">Now</div><div class="shift-q">Which lab am I anchoring to?</div></div>
+          </div>
+          <div class="shift-col architect">
+            <div class="shift-persona">Architect</div>
+            <div class="shift-pair"><div class="shift-when">Was</div><div class="shift-q was">A productivity tradeoff.</div></div>
+            <div class="shift-pair"><div class="shift-when">Now</div><div class="shift-q">A sovereignty tradeoff.</div></div>
+          </div>
+          <div class="shift-col capital">
+            <div class="shift-persona">Capital allocator</div>
+            <div class="shift-pair"><div class="shift-when">Was</div><div class="shift-q was">Frameworks are the moat.</div></div>
+            <div class="shift-pair"><div class="shift-when">Now</div><div class="shift-q">Frameworks compete with the labs they wrap.</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="attribution">Created by Han HELOIR YAN</div>
+    </div>
+  </div>
+
+  <div class="col-text">
+    <p><strong>If you allocate capital</strong>, the orchestration layer just got three new incumbents who already own the model layer. LangChain bet on orchestration as the moat. Temporal bet on durable execution as the moat. Both raised at multi hundred million dollar valuations. Both are now competing with companies whose models they wrap. The portable companies will win the layer the labs cannot ship: sovereign and on prem deployments, multi LLM portability, and the framework ergonomics that no managed runtime currently matches. The companies that compete head to head with managed runtimes on the same axis (durable execution at scale, observability, audit) will be priced out.</p>
+  </div>
+
+  <!-- DIAGRAM 14 -->
+  <div class="col-wide diagram-container">
+    <div class="card">
+      <div class="card-number">14 / 15</div>
+      <div class="card-title">Where the companies actually sit</div>
+      <div class="card-sub">Two axes that matter: how many models you support, and whether you ship sovereign or managed deployment. The labs own one quadrant. The frameworks own another. Cohere sits where the market is shrinking.</div>
+      <div class="card-body">
+        <div class="map-frame">
+          <div class="map-y-axis">↑ Multi LLM portability</div>
+          <div class="map-quadrants">
+            <div class="map-quadrant q1">
+              <div>
+                <div class="map-quadrant-label">Multi LLM · Sovereign</div>
+                <div class="map-companies">
+                  <div class="map-company">LangGraph</div>
+                  <div class="map-company">CrewAI</div>
+                  <div class="map-company">AutoGen</div>
+                  <div class="map-company">Pydantic AI</div>
+                </div>
+              </div>
+              <div class="map-tagline">crowded, framework territory</div>
+            </div>
+            <div class="map-quadrant q2">
+              <div>
+                <div class="map-quadrant-label">Multi LLM · Managed</div>
+                <div class="map-companies">
+                  <div class="map-company">Vellum</div>
+                  <div class="map-company">Langfuse</div>
+                  <div class="map-company">Braintrust</div>
+                </div>
+              </div>
+              <div class="map-tagline">thin, evals plus orchestration hybrids</div>
+            </div>
+            <div class="map-quadrant q3">
+              <div>
+                <div class="map-quadrant-label">Single model · Sovereign</div>
+                <div class="map-companies">
+                  <div class="map-company cohere">Cohere</div>
+                  <div class="map-company">Self hosted Temporal</div>
+                  <div class="map-company">Roll your own</div>
+                </div>
+              </div>
+              <div class="map-tagline">shrinking, per node pricing</div>
+            </div>
+            <div class="map-quadrant q4">
+              <div>
+                <div class="map-quadrant-label">Single model · Managed</div>
+                <div class="map-companies">
+                  <div class="map-company">Mistral Workflows</div>
+                  <div class="map-company">Anthropic Managed Agents</div>
+                  <div class="map-company">OpenAI Agent Builder</div>
+                </div>
+              </div>
+              <div class="map-tagline">labs control this corner</div>
+            </div>
+          </div>
+          <div class="map-axes">
+            <span>← Sovereign</span>
+            <span>Managed →</span>
+          </div>
+        </div>
+      </div>
+      <div class="callout callout-blue">Frameworks survive in the corner labs cannot enter. Cohere is in the corner the labs are leaving.</div>
+      <div class="attribution">Created by Han HELOIR YAN</div>
+    </div>
+  </div>
+
+  <!-- ===== SECTION 9: WHAT IT DOES NOT SOLVE ===== -->
+  <div class="col-text">
+    <h2>What Workflows does not solve</h2>
+    <p class="lead-in">Every category forming announcement is also a list of things that are not yet shipped. Read the gaps as carefully as the features.</p>
+    <p>Workflows runs Mistral models. If your production stack mixes Claude, GPT, and Mistral (most enterprise stacks do), Workflows orchestrates the Mistral portion only. Your Claude calls and GPT calls require Anthropic Managed Agents and OpenAI Agents SDK respectively, or a framework abstraction on top. Mistral has not announced multi LLM support and given the business logic of becoming a runtime company, probably will not.</p>
+    <p>Pricing is opaque. No public list price for Workflows usage. Enterprise sales only, contract sized to deployment scale. This is normal for early platform products and likely to remain that way for the foreseeable future. Plan for procurement, not for self serve.</p>
+    <p>Temporal lock in is real. Once you express your durable execution as Workflows, migrating off means rebuilding both the orchestration code and the operational tooling around it. The Temporal abstraction is portable on paper (you could in principle migrate to a self hosted Temporal cluster) but Mistral's LLM specific extensions are not, and most of what makes Workflows valuable lives in those extensions. Treat the lock in as similar to picking a primary database vendor.</p>
+    <p>The self hosted story is partial. The hybrid control plane plus customer VPC data plane covers most regulated deployments, but it is not fully air gapped. The control plane phones home for orchestration coordination. For genuinely sovereign environments (defense, intelligence, certain national infrastructure), you will need a different architecture and Mistral has not announced one.</p>
+    <p>Ecosystem maturity is the youngest gap. LangGraph has hundreds of community integrations. Workflows has the Mistral surface, plus what Connectors covers, plus what enterprises build internally. This will close in twelve to eighteen months but today it is real friction. If your agent depends on niche third party tools that have a LangGraph adapter and not a Workflows one, factor in the integration work.</p>
+  </div>
+
+  <!-- DIAGRAM 15 -->
+  <div class="col-wide diagram-container">
+    <div class="card">
+      <div class="card-number">15 / 15</div>
+      <div class="card-title">What Workflows does not solve</div>
+      <div class="card-sub">Every category forming announcement is also a list of things not yet shipped. Read the gaps as carefully as the features.</div>
+      <div class="card-body">
+        <div class="gap-table">
+          <div class="gap-cell header">The gap</div>
+          <div class="gap-cell header">The workaround</div>
+          <div class="gap-cell header">When it closes</div>
+
+          <div class="gap-cell"><div class="gap-name">Multi LLM coverage</div></div>
+          <div class="gap-cell gap-fix">Run Mistral on Workflows. Use Managed Agents or Agents SDK for Claude or GPT. Framework abstraction on top of both.</div>
+          <div class="gap-cell"><span class="gap-when never">Likely never</span></div>
+
+          <div class="gap-cell"><div class="gap-name">Pricing opacity</div></div>
+          <div class="gap-cell gap-fix">Enterprise procurement only. Plan for sales cycle, not self serve.</div>
+          <div class="gap-cell"><span class="gap-when soon">12 to 18 mo</span></div>
+
+          <div class="gap-cell"><div class="gap-name">Temporal lock in</div></div>
+          <div class="gap-cell gap-fix">Treat like a primary database choice. Mistral's LLM extensions are not portable to self hosted Temporal.</div>
+          <div class="gap-cell"><span class="gap-when never">Architectural</span></div>
+
+          <div class="gap-cell"><div class="gap-name">Self hosted (air gap)</div></div>
+          <div class="gap-cell gap-fix">Hybrid VPC covers most regulated cases. Fully air gapped not supported. Defense and intelligence need different architecture.</div>
+          <div class="gap-cell"><span class="gap-when unknown">Unannounced</span></div>
+
+          <div class="gap-cell"><div class="gap-name">Ecosystem maturity</div></div>
+          <div class="gap-cell gap-fix">LangGraph has hundreds of integrations. Workflows has Connectors plus internal builds. Niche third party tools require integration work.</div>
+          <div class="gap-cell"><span class="gap-when soon">12 to 18 mo</span></div>
+        </div>
+      </div>
+      <div class="callout callout-neutral">Gaps define the addressable market for the thesis. They do not undermine it.</div>
+      <div class="attribution">Created by Han HELOIR YAN</div>
+    </div>
+  </div>
+
+  <div class="col-text">
+    <p>None of these gaps undermine the thesis. They define the addressable market for the thesis: large regulated enterprises whose primary model commitment is Mistral, who can absorb Temporal lock in for the durability win, and whose third party tool surface is small or buildable. That is most of the customer list Mistral published. It is not most of the market yet.</p>
+  </div>
+
+  <!-- ===== SECTION 10: DEEPER PIVOT ===== -->
+  <div class="col-text">
+    <h2>The deeper pivot</h2>
+    <p class="lead-in">The next time someone asks you which model lab is winning, your answer is wrong. Models are not the layer that decides who wins.</p>
+    <p>Through 2024 and most of 2025, the question was reasonable. Different labs had genuinely different model capabilities, and benchmark deltas mapped onto business outcomes. That window has closed. Frontier model performance converged across the top labs by mid 2025, and the remaining gap is not large enough to drive procurement decisions at the enterprise level.</p>
+    <p>What replaced it is the runtime. Mistral with Workflows. Anthropic with Managed Agents. OpenAI with Responses, Agents SDK, and Agent Builder. Each lab is now selling the same product with three different brand names: a managed substrate that holds your agents, your state, your sandbox, your audit, and your credentials, with the model included. The model is what the market sees. The substrate is what gets billed.</p>
+    <p>This is the pivot from model lab to runtime company, and it is not partial. Mistral's customer list is platform contracts. Anthropic explicitly calls Managed Agents production infrastructure. OpenAI is staffing for enterprise deployment, not consumer scale. The press releases still talk about benchmarks because benchmarks are how the press releases get written. The contracts no longer turn on benchmarks.</p>
+    <p>Three geographies, same bet, one lab that did not move. US labs will compete on ecosystem depth and integration with the existing US enterprise software stack. Mistral will compete on sovereignty, AI Act compliance, and the European procurement ceiling that will not buy US managed services for tier one workloads. Chinese labs will compete inside the firewall. Cohere will compete on per node deployment economics until that market shrinks. The model layer will continue to commoditize. The runtime layer will not.</p>
+    <p class="kicker">The right question for the next decade is not which model lab is winning. It is whose runtime is now the substrate of your company, and how long will it take to migrate off when the time comes.</p>
+    <p>For most enterprises, the answer to the second part is forever. That is what runtime companies sell. That is why the labs are becoming runtime companies. And that is why Workflows on April 28 was not a feature launch.</p>
+    <p style="font-size: 22px; font-weight: 700; color: var(--orange); margin-top: 32px; letter-spacing: -0.01em;">It was the announcement.</p>
+  </div>
+
+</article>
+
+<!-- =============== CREDITS =============== -->
+<section class="credits">
+  <div class="col-text">
+    <h2>Credits and further reading</h2>
+    <p>Sources for every claim in this piece. Read the originals.</p>
+    <ul class="credits-list">
+      <li><strong><a href="https://mistral.ai/news/workflows">Mistral Workflows announcement</a></strong> (April 28, 2026). Public preview launch, customer list, hybrid architecture details.</li>
+      <li><strong><a href="https://www.helpnetsecurity.com/2026/04/09/claude-managed-agents-bring-execution-and-control-to-ai-agent-workflows/">Anthropic Managed Agents launch coverage</a></strong> (April 9, 2026). Beta announcement, agent harness framing, infrastructure scope.</li>
+      <li><strong><a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview">Anthropic Agent Skills documentation</a></strong>. Composable capability modules, the developer surface for Managed Agents.</li>
+      <li><strong><a href="https://openai.com/index/new-tools-for-building-agents/">OpenAI new tools for building agents</a></strong> (March 2025). Original Responses API and Agents SDK launch.</li>
+      <li><strong><a href="https://developers.openai.com/blog/openai-for-developers-2025">OpenAI for Developers 2025 retrospective</a></strong>. Year in review, vocabulary, the agent native APIs framing.</li>
+      <li><strong><a href="https://cohere.com/command">Cohere Command models</a></strong>. The lab that did not pivot, still pricing per deployment node.</li>
+      <li><strong><a href="https://docs.temporal.io/">Temporal documentation</a></strong>. Workflow and activity primitives, event history, durable execution model.</li>
+      <li><strong><a href="https://www.anthropic.com/product/claude-code">Claude Code at Stripe (1,370 engineers)</a></strong>. Enterprise platform deployment as proof of the runtime business.</li>
+    </ul>
+    <div class="credits-foot">
+      Written by Han HELOIR YAN, Ph.D. ☕️ · Part of the harness series on what really makes AI systems work in production · <a href="https://medium.com/@han.heloir">Follow on Medium</a>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
